@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多层交通网络数据体检报告 · data-quality-copilot</title>
+<style>
+:root {
+  --ink: #0F1F1C;
+  --ink-soft: #33433F;
+  --paper: #F5F0E6;
+  --card: #FBF8F1;
+  --line: rgba(15,31,28,.14);
+  --orange: #D96E3A;
+  --orange-soft: #F1D3BD;
+  --teal: #2F6A60;
+  --teal-soft: #D8E5DF;
+  --gold: #C48A38;
+  --red: #B4513F;
+  --muted: #6F7974;
+  --shadow: 0 18px 40px rgba(15,31,28,.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background:
+    radial-gradient(circle at 8% -10%, rgba(217,110,58,.16), transparent 32%),
+    radial-gradient(circle at 95% 6%, rgba(47,106,96,.15), transparent 28%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1160px; margin: 0 auto; padding: 28px 24px 56px; }
+.masthead {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 8px 2px 22px; color: var(--ink);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 12px 4px 12px 4px;
+  background: linear-gradient(135deg, var(--orange), #F2B46E);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  position: relative; flex: 0 0 auto;
+}
+.brand-mark::after {
+  content: ""; position: absolute; inset: 10px; border: 2px solid rgba(15,31,28,.75);
+  border-radius: 50% 50% 50% 4px; transform: rotate(12deg);
+}
+.brand-name { font-size: 13px; font-weight: 800; letter-spacing: .2em; }
+.brand-name span { color: var(--orange); }
+.brand-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+.masthead-meta { text-align: right; font-size: 12px; color: var(--muted); letter-spacing: .05em; line-height: 1.8; }
+.hero {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1.3fr .9fr; gap: 24px;
+  background: #10201D; color: #F8F0E3; border-radius: 28px; padding: 46px 48px 42px;
+  box-shadow: var(--shadow);
+}
+.hero::before {
+  content: ""; position: absolute; inset: -30% -10% auto auto; width: 540px; height: 540px;
+  background: radial-gradient(circle, rgba(217,110,58,.44), transparent 62%);
+  filter: blur(2px); pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; left: -80px; bottom: -150px; width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(47,106,96,.55), transparent 65%);
+  pointer-events: none;
+}
+.hero-copy, .hero-score { position: relative; z-index: 1; }
+.eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 800; letter-spacing: .26em; color: #F1A36D; text-transform: uppercase; }
+.hero h1 { margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.12; letter-spacing: .02em; color: #F9EFD9; }
+.hero-lead { margin: 22px 0 0; max-width: 700px; color: #D9D4C4; font-size: 15px; line-height: 1.9; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.hero-tag { border: 1px solid rgba(248,240,227,.24); color: #E9E3D4; font-size: 11px; letter-spacing: .06em; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.04); }
+.hero-score { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.score-pair { display: flex; align-items: center; gap: 6px; }
+.ring { width: min(232px, 100%); height: auto; overflow: visible; }
+.ring-number { fill: #FAF1DE; font-family: Georgia, "Times New Roman", serif; font-size: 49px; font-weight: 700; letter-spacing: -0.02em; }
+.ring-label { fill: #C9C5B7; font-size: 12px; letter-spacing: .16em; }
+.score-arrow { color: #E6A36F; font-size: 22px; padding: 0 2px; opacity: .8; }
+.score-small .ring { width: 158px; }
+.score-small .ring-number { font-size: 40px; }
+.score-small .ring-label { font-size: 10px; }
+.hero-note { flex-basis: 100%; text-align: center; color: #A9B0A6; font-size: 11px; letter-spacing: .08em; margin-top: 6px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: -17px 26px 0; position: relative; z-index: 2; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 17px 18px 15px; box-shadow: 0 12px 25px rgba(15,31,28,.06); }
+.kpi span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+.kpi b { display: block; margin-top: 6px; font-size: 28px; line-height: 1; font-family: Georgia, "Times New Roman", serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi small { display: block; margin-top: 7px; font-size: 11px; color: var(--muted); }
+.section { padding-top: 44px; }
+.section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.section-head .num { font-family: Georgia, serif; font-style: italic; font-size: 20px; color: var(--orange); }
+.section-head h2 { margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif; font-size: 26px; letter-spacing: .03em; }
+.section-head .note { margin-left: auto; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.analysis { display: grid; gap: 12px; margin-bottom: 22px; }
+.analysis p { margin: 0; background: var(--card); border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; padding: 14px 18px; color: var(--ink-soft); font-size: 14.5px; }
+.finding-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.finding { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 19px 20px; min-height: 126px; box-shadow: 0 10px 22px rgba(15,31,28,.04); }
+.finding-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .14em; padding: 4px 8px; border-radius: 4px; margin-bottom: 11px; color: var(--ink); background: var(--teal-soft); }
+.finding.high .finding-tag { background: #F1C3B5; color: #7A2B1E; }
+.finding.medium .finding-tag { background: #F2DEBC; color: #6C4B17; }
+.finding.info .finding-tag { background: var(--teal-soft); color: #184B43; }
+.finding h3 { margin: 0 0 7px; font-size: 16px; line-height: 1.45; }
+.finding p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 23px 24px 21px; box-shadow: 0 10px 22px rgba(15,31,28,.04); }
+.two-col { display: grid; grid-template-columns: .88fr 1.12fr; gap: 16px; align-items: start; }
+.stack { display: grid; gap: 16px; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 15px; }
+.panel-head h3 { margin: 0; font-size: 16px; letter-spacing: .02em; }
+.panel-head span { color: var(--muted); font-size: 11px; }
+.bar-row { display: grid; grid-template-columns: 74px 1fr 94px; gap: 12px; align-items: center; margin: 12px 0; }
+.bar-label { font-size: 12px; font-weight: 700; }
+.bar-label span { display: block; margin-top: 2px; font-size: 10px; font-weight: 400; color: var(--muted); }
+.bar-track { position: relative; height: 26px; background: #E8E1D3; border-radius: 6px; overflow: hidden; }
+.bar-before, .bar-after { position: absolute; left: 0; height: 10px; border-radius: 0 5px 5px 0; }
+.bar-before { top: 2px; background: #B6B1A4; opacity: .85; }
+.bar-after { bottom: 2px; background: var(--teal); }
+.bar-value { font-size: 11px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar-value b { display: block; font-size: 15px; color: var(--teal); font-family: Georgia, serif; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart-title { font-size: 12px; font-weight: 700; fill: var(--ink); letter-spacing: .04em; }
+.chart-label { font-size: 12px; fill: var(--ink-soft); }
+.chart-value { font-size: 12px; fill: var(--ink); font-weight: 700; font-family: Georgia, serif; }
+.chart-value.small { font-size: 10px; font-weight: 400; color: var(--muted); fill: var(--muted); }
+.chart-tick { font-size: 10px; fill: var(--muted); }
+.chart-legend { font-size: 10px; fill: var(--muted); }
+.chart-value.muted { fill: var(--muted); font-weight: 400; font-family: inherit; }
+.empty-chart { color: var(--muted); font-size: 13px; padding: 18px 2px 6px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.kpi-strip .kpi { background: #F4EEE2; box-shadow: none; }
+.ops-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.ops-stat { border-radius: 14px; background: #F3EDE1; padding: 14px 16px; }
+.ops-stat span { display: block; font-size: 11px; color: var(--muted); }
+.ops-stat b { display: block; margin-top: 5px; font-family: Georgia, serif; font-size: 25px; font-weight: 700; color: var(--ink); }
+.ops-stat small { font-size: 11px; color: var(--muted); }
+.table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; background: rgba(255,255,255,.25); }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: rgba(15,31,28,.045); color: var(--ink-soft); font-size: 11px; letter-spacing: .04em; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.cell-bar { display: inline-block; height: 5px; border-radius: 3px; background: var(--orange); opacity: .65; min-width: 2px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-size: 12px; color: var(--teal); font-weight: 700; }
+.muted { color: var(--muted); }
+.recs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.recs li { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 17px 18px; }
+.rec-num { font-family: Georgia, serif; color: var(--orange); font-size: 20px; font-style: italic; line-height: 1.2; }
+.recs h3 { margin: 0 0 5px; font-size: 14px; }
+.recs p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.method { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.method-card h3 { margin: 0 0 10px; font-size: 14px; }
+.method-card p, .method-card li { color: var(--ink-soft); font-size: 12.5px; line-height: 1.8; }
+.method-card ul { margin: 0; padding-left: 18px; }
+.engine-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; background: var(--teal-soft); color: #194A42; font-size: 11px; padding: 6px 10px; border-radius: 999px; }
+.footer { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .03em; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 34px 28px; }
+  .hero-score { justify-content: flex-start; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); margin: -8px 14px 0; }
+  .two-col, .method { grid-template-columns: 1fr; }
+  .finding-grid, .recs { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .page { padding: 16px 12px 40px; }
+  .masthead { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .masthead-meta { text-align: left; }
+  .kpi-grid, .ops-stats { grid-template-columns: 1fr 1fr; }
+  .analysis p { font-size: 13.5px; }
+}
+@media print {
+  body { background: white; }
+  .page { max-width: none; }
+  .hero { background: #10201D !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .panel, .finding, .kpi { break-inside: avoid; box-shadow: none; }
+}
+
+.hero-network { grid-template-columns: 1.5fr .65fr; }
+.hero-network .hero-score { justify-content: flex-end; }
+.hero-network .ring { width: min(230px, 100%); }
+.hero-network .hero-note { max-width: 340px; }
+.kpi-wide { margin-top: -17px; }
+.finding.error .finding-tag { background: #F1C3B5; color: #7A2B1E; }
+.check-table td:first-child { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11px; }
+.status { display: inline-block; border-radius: 999px; padding: 3px 8px; font-size: 10px; line-height: 1.5; font-weight: 800; letter-spacing: .02em; }
+.status.pass { color: #184B43; background: var(--teal-soft); }
+.status.warn { color: #6C4B17; background: #F2DEBC; }
+.status.fail { color: #7A2B1E; background: #F1C3B5; }
+.line-bar { display: inline-block; height: 7px; border-radius: 999px; background: var(--orange); opacity: .72; vertical-align: middle; margin-right: 8px; }
+.muted-small { color: var(--muted); font-size: 12px; line-height: 1.75; }
+.file-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.file-row { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 8px 0; font-size: 12px; }
+.file-row code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11px; overflow-wrap: anywhere; }
+.section .table-wrap { overflow-x: auto; }
+.stat-lines { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 0; }
+.stat-box { background: #F4EEE2; border-radius: 14px; padding: 13px 16px; }
+.stat-box span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .05em; }
+.stat-box b { display: block; margin-top: 5px; font-family: Georgia, "Times New Roman", serif; font-size: 24px; }
+.stat-box small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+@media (max-width: 900px) {
+  .hero-network { grid-template-columns: 1fr; }
+  .hero-network .hero-score { justify-content: flex-start; }
+  .file-grid, .stat-lines { grid-template-columns: 1fr; }
+}
+@media print {
+  .hero-network { background: #10201D !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .panel, .finding, .kpi { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div><div class="brand-name">DATA QUALITY <span>COPILOT</span></div>
+      <span class="brand-sub">多层交通网络数据体检 · 可复现的数据治理演示</span></div>
+    </div>
+    <div class="masthead-meta">报告生成 2026-12-17 15:49（本地时间）<br>输入目录 Dataset · v0.6.0 · 模式 network</div>
+  </header>
+
+  <section class="hero hero-network">
+    <div class="hero-copy">
+      <p class="eyebrow">Multiplex network × Referential integrity</p>
+      <h1>先把节点接对，<br>再谈拓扑。</h1>
+      <p class="hero-lead">把交通网络数据集当作有约束的图来校验：节点 ID/标签是否唯一，原始边表的站点与线路是否都在清单里，多重网络和 325 个中断场景是否引用同一套节点编号，摘要与图文件是否一一对应。不是只看 CSV 有没有空值。</p>
+      <div class="hero-tags"><span class="hero-tag">节点 / 线路 / 多重边</span><span class="hero-tag">中断摘要与图文件</span><span class="hero-tag">数据 profile 期望</span><span class="hero-tag">可复现校验</span></div>
+    </div>
+    <div class="hero-score">
+      
+<svg class="ring" viewBox="0 0 230 230" role="img" aria-label="网络质量分 98.0 分">
+  <defs>
+    <linearGradient id="ringNetwork" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E88048"/>
+      <stop offset="1" stop-color="#F4C27A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="115" cy="115" r="92" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="10"/>
+  <circle cx="115" cy="115" r="92" fill="none" stroke="url(#ringNetwork)" stroke-width="12"
+          stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="11.56"
+          transform="rotate(-90 115 115)"/>
+  <text x="115" y="112" text-anchor="middle" class="ring-number">98.0</text>
+  <text x="115" y="138" text-anchor="middle" class="ring-label">网络质量分</text>
+</svg>
+      <div class="hero-note">质量分 = 100 − 8×错误 − 2×警告；结构性/引用性错误优先于统计指标。</div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="验收契约"><div style="border:1px solid #1F6B4F55;background:#EEF7F1;border-radius:16px;padding:18px 22px;margin-top:0"><div style="display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:8px"><div><span style="letter-spacing:.12em;font-size:11px;color:#60706a">ACCEPTANCE CONTRACT</span><div style="font-family:Georgia,'Noto Serif SC',serif;font-size:20px;color:#14231f;margin-top:4px">验收契约 · PASS</div></div><span style="background:#1F6B4F;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px">network-release-standard v1.0</span></div><div style="display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #1F6B4F22"><span style="font-weight:700;color:#1F6B4F;min-width:42px">PASS</span><span style="flex:1;color:#1d2a26">网络质量分：98.00</span><span style="color:#60706a;font-size:12px">要求 &gt;= 95.00</span></div><div style="display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #1F6B4F22"><span style="font-weight:700;color:#1F6B4F;min-width:42px">PASS</span><span style="flex:1;color:#1d2a26">结构/引用错误数：0</span><span style="color:#60706a;font-size:12px">要求 &lt;= 0</span></div></div></section>
+
+  <section class="kpi-grid kpi-wide" aria-label="关键数字">
+    <div class="kpi"><span>节点</span><b>369</b><small>ID 369 个唯一值 · 标签 369 个</small></div>
+    <div class="kpi"><span>原始线路边</span><b>503</b><small>13 条线路 · 覆盖 369 个站点</small></div>
+    <div class="kpi"><span>多重网络边</span><b>441</b><small>3 个聚合层 · 覆盖 369 个节点</small></div>
+    <div class="kpi"><span>中断场景</span><b>325</b><small>325 个图文件匹配 · 140,481 条边</small></div>
+  </section>
+
+  <section class="section" id="summary">
+    <div class="section-head"><span class="num">01</span><h2>体检结论</h2><span class="note">先看结构与引用，再看业务解释</span></div>
+    <div class="analysis"><p>扫描到 369 个站点、13 条线路和 503 条原始线路边；多重网络 441 条边，覆盖 369 个节点；中断摘要 325 条，匹配到 325 个中断图文件、共 140,481 条边。结构性/引用性检查全部通过。另有 1 条业务确认告警，需人工判断是否接受。</p></div>
+    <div class="finding-grid"><div class='finding medium'><span class='finding-tag'>警告</span><h3><code>DISR_SUMMARY_SELF_LOOP</code></h3><p>中断摘要中有两端站点相同的记录（如 DISR338 wimbledon→wimbledon）；需业务确认是站内中断还是记录错误</p><p class='muted-small'>位置：london_transport_disruptions_summary.txt</p><p class='muted-small'>建议：确认该中断是否应为站内事件；若是录入错误，修正源数据或排除该 DISR 后重跑。</p></div></div>
+    
+  </section>
+
+  <section class="section" id="checks">
+    <div class="section-head"><span class="num">02</span><h2>检查项</h2><span class="note">PASS 7 · WARN 1 · FAIL 0</span></div>
+    <div class="panel"><div class='table-wrap'><table class='check-table'><thead><tr><th>检查 ID</th><th>检查项</th><th>结果</th><th>说明</th></tr></thead><tbody><tr><td>nodes</td><td>节点表：ID、标签与坐标</td><td><span class='status pass'>PASS</span></td><td>通过</td></tr><tr><td>coverage</td><td>全网节点覆盖</td><td><span class='status pass'>PASS</span></td><td>通过</td></tr><tr><td>file_presence</td><td>必需/约定文件是否齐全</td><td><span class='status pass'>PASS</span></td><td>文件存在性检查</td></tr><tr><td>raw</td><td>原始边表：结构、站点、线路、重复</td><td><span class='status pass'>PASS</span></td><td>通过</td></tr><tr><td>layers</td><td>聚合层清单</td><td><span class='status pass'>PASS</span></td><td>通过</td></tr><tr><td>multiplex</td><td>多重网络：节点、层、权重、重复</td><td><span class='status pass'>PASS</span></td><td>通过</td></tr><tr><td>summary</td><td>中断摘要：字段、ID、层、站点、百分比</td><td><span class='status warn'>WARN</span></td><td>1 条问题</td></tr><tr><td>disruption_files</td><td>中断图文件：对应、结构、节点 ID、层</td><td><span class='status pass'>PASS</span></td><td>通过</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="section" id="structure">
+    <div class="section-head"><span class="num">03</span><h2>网络结构快照</h2><span class="note">节点 · 多重边 · 中断摘要</span></div>
+    <div class="panel"><div class="panel-head"><h3>网络统计</h3><span>来自文件的实际计数</span></div>
+      <div class='stat-lines'>
+        <div class='stat-box'><span>节点坐标范围</span><b>[51.378552, 51.70538]</b><small>纬度；经度 [-0.611415, 0.251415]</small></div>
+        <div class='stat-box'><span>多重网络层边数</span><b>1: 312, 2: 83, 3: 46</b><small>层 ID：边数；权重 1–3</small></div>
+        <div class='stat-box'><span>中断摘要百分比</span><b>0.0413 – 3.3457</b><small>FREQUENCY%；DAMAGED_NODES% 0.271 – 7.0461</small></div>
+        <div class='stat-box'><span>中断文件边数</span><b>414 – 441</b><small>每文件；合计 140,481 条</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lines">
+    <div class="section-head"><span class="num">04</span><h2>线路分布</h2><span class="note">原始边表 · 13 条线路</span></div>
+    <div class="panel"><div class='table-wrap'><table><thead><tr><th>线路</th><th class='num'>原始边数</th><th>分布</th></tr></thead><tbody><tr><td><code>bakerloo</code></td><td class='num'>24</td><td><span class='line-bar' style='width:34px'></span></td></tr><tr><td><code>central</code></td><td class='num'>49</td><td><span class='line-bar' style='width:70px'></span></td></tr><tr><td><code>circle</code></td><td class='num'>35</td><td><span class='line-bar' style='width:50px'></span></td></tr><tr><td><code>district</code></td><td class='num'>59</td><td><span class='line-bar' style='width:85px'></span></td></tr><tr><td><code>dlr</code></td><td class='num'>46</td><td><span class='line-bar' style='width:66px'></span></td></tr><tr><td><code>hammersmith&amp;city</code></td><td class='num'>28</td><td><span class='line-bar' style='width:40px'></span></td></tr><tr><td><code>jubilee</code></td><td class='num'>26</td><td><span class='line-bar' style='width:37px'></span></td></tr><tr><td><code>metropolitan</code></td><td class='num'>33</td><td><span class='line-bar' style='width:47px'></span></td></tr><tr><td><code>northern</code></td><td class='num'>51</td><td><span class='line-bar' style='width:73px'></span></td></tr><tr><td><code>overground</code></td><td class='num'>83</td><td><span class='line-bar' style='width:120px'></span></td></tr><tr><td><code>piccadilly</code></td><td class='num'>53</td><td><span class='line-bar' style='width:76px'></span></td></tr><tr><td><code>victoria</code></td><td class='num'>15</td><td><span class='line-bar' style='width:21px'></span></td></tr><tr><td><code>waterloo&amp;city</code></td><td class='num'>1</td><td><span class='line-bar' style='width:4px'></span></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="section" id="files">
+    <div class="section-head"><span class="num">05</span><h2>文件与指纹</h2><span class="note">数据来自本地只读扫描</span></div>
+    <div class="panel"><div class="file-grid"><div class='file-row'><div><span style='color:var(--muted)'>节点表</span><br><code>london_transport_nodes.txt</code></div><div style='text-align:right;color:var(--muted);font-size:11px'>已读取<br><code>b0e6ab619cd3f9b2…</code></div></div><div class='file-row'><div><span style='color:var(--muted)'>聚合层清单</span><br><code>london_transport_layers.txt</code></div><div style='text-align:right;color:var(--muted);font-size:11px'>已读取<br><code>b732674fbc5ec32c…</code></div></div><div class='file-row'><div><span style='color:var(--muted)'>原始线路边表</span><br><code>london_transport_raw.edges</code></div><div style='text-align:right;color:var(--muted);font-size:11px'>已读取<br><code>bdef2ffb06f32573…</code></div></div><div class='file-row'><div><span style='color:var(--muted)'>多重网络边表</span><br><code>london_transport_multiplex.edges</code></div><div style='text-align:right;color:var(--muted);font-size:11px'>已读取<br><code>50bda06a46e30e30…</code></div></div><div class='file-row'><div><span style='color:var(--muted)'>中断摘要</span><br><code>london_transport_disruptions_summary.txt</code></div><div style='text-align:right;color:var(--muted);font-size:11px'>已读取<br><code>264b8ff1ea8e3c83…</code></div></div><div class='file-row'><div><span style='color:var(--muted)'>中断图目录</span><br><code>Disruptions</code></div><div style='text-align:right;color:var(--muted);font-size:11px'>已读取</div></div></div></div>
+  </section>
+
+  <section class="section" id="actions">
+    <div class="section-head"><span class="num">06</span><h2>建议动作</h2><span class="note">把一次检查变成可重复的门禁</span></div>
+    <ul class="recs"><li><span class='rec-num'>01</span><div><h3>先处理 error</h3><p>错误来自节点、边、文件对应等硬约束；修复前不要直接拿这份数据算拓扑指标或训练模型。</p></div></li><li><span class='rec-num'>02</span><div><h3>warning 要写业务结论</h3><p>例如摘要中 DISR338 的 wimbledon→wimbledon：确认是站内中断还是录入错误，并把判断写进数据说明。</p></div></li><li><span class='rec-num'>03</span><div><h3>保留 profile 与契约</h3><p>把期望节点数、线路清单、坐标范围和中断数量固定为 profile/contract；每次数据更新都重新跑同一套检查。</p></div></li><li><span class='rec-num'>04</span><div><h3>接入调度</h3><p>用 scripts/scheduled_check.py 把 network 检查放到每日任务；失败时写 JSONL 日志并推送告警（如 webhook）。</p></div></li></ul>
+  </section>
+
+  <footer class="footer">
+    <span>数据来源：London Multiplex Transport 原始数据：只读结构校验，不改原文件</span>
+    <span>本报告只做数据质量与引用完整性检查，不验证网络模型/论文结论本身。</span>
+  </footer>
+</div>
+</body>
+</html>

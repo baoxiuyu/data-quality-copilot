@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "version": "0.6.0",
+    "generated_at": "2026-12-17T07:48:49+00:00",
+    "mode": "generic"
+  },
+  "dataset": {
+    "name": "retail_orders_sample.csv",
+    "path": "data\\retail_orders_sample.csv",
+    "note": "合成零售订单样例，用于通用体检演示",
+    "encoding": "utf-8-sig",
+    "delimiter": ","
+  },
+  "summary": {
+    "rows": 34,
+    "columns": 12,
+    "cells": 408,
+    "missing_cells": 37,
+    "missing_pct": 0.090686,
+    "complete_rows": 11,
+    "rows_with_missing": 23,
+    "empty_rows": 1,
+    "duplicate_rows": 1,
+    "duplicate_pct": 0.029412,
+    "rows_after_dedupe": 33,
+    "memory_mb": 0.025,
+    "type_counts": {
+      "numeric": 6,
+      "date": 1,
+      "text": 5,
+      "empty": 0
+    },
+    "validity": 0.987013,
+    "completeness": 0.909314,
+    "uniqueness": 0.970588,
+    "hygiene_score": 94.5,
+    "issue_counts": {
+      "high": 1,
+      "medium": 6,
+      "low": 0,
+      "info": 0
+    }
+  },
+  "columns": [
+    {
+      "name": "order_id",
+      "inferred_type": "numeric",
+      "non_missing": 33,
+      "missing": 1,
+      "missing_pct": 0.029412,
+      "unique": 32,
+      "unique_pct": 0.969697,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": {
+        "valid": 33,
+        "invalid": 0,
+        "min": -1032.0,
+        "p25": -1024.0,
+        "median": -1016.0,
+        "p75": -1008.0,
+        "max": -1001.0,
+        "mean": -1016.060606060606,
+        "std": 9.425752582892395,
+        "zeros": 0,
+        "negatives": 33,
+        "outliers": 0,
+        "outlier_pct": 0.0
+      },
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "order_date",
+      "inferred_type": "date",
+      "non_missing": 33,
+      "missing": 1,
+      "missing_pct": 0.029412,
+      "unique": 32,
+      "unique_pct": 0.969697,
+      "type_valid_pct": 0.969697,
+      "top_values": [],
+      "flags": [
+        "has_missing",
+        "invalid_date"
+      ],
+      "stats": null,
+      "date": {
+        "valid": 32,
+        "invalid": 1,
+        "min": "2026-01-05",
+        "max": "2026-03-30",
+        "span_days": 84
+      },
+      "invalid_examples": [
+        "2026-13-40"
+      ]
+    },
+    {
+      "name": "city",
+      "inferred_type": "text",
+      "non_missing": 32,
+      "missing": 2,
+      "missing_pct": 0.058824,
+      "unique": 6,
+      "unique_pct": 0.1875,
+      "type_valid_pct": null,
+      "top_values": [
+        {
+          "value": "北京",
+          "count": 6
+        },
+        {
+          "value": "上海",
+          "count": 6
+        },
+        {
+          "value": "广州",
+          "count": 5
+        },
+        {
+          "value": "深圳",
+          "count": 5
+        },
+        {
+          "value": "成都",
+          "count": 5
+        }
+      ],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "channel",
+      "inferred_type": "text",
+      "non_missing": 33,
+      "missing": 1,
+      "missing_pct": 0.029412,
+      "unique": 4,
+      "unique_pct": 0.121212,
+      "type_valid_pct": null,
+      "top_values": [
+        {
+          "value": "App",
+          "count": 16
+        },
+        {
+          "value": "Web",
+          "count": 11
+        },
+        {
+          "value": "Store",
+          "count": 4
+        },
+        {
+          "value": "Mini Program",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "category",
+      "inferred_type": "text",
+      "non_missing": 33,
+      "missing": 1,
+      "missing_pct": 0.029412,
+      "unique": 4,
+      "unique_pct": 0.121212,
+      "type_valid_pct": null,
+      "top_values": [
+        {
+          "value": "家电",
+          "count": 10
+        },
+        {
+          "value": "手机",
+          "count": 9
+        },
+        {
+          "value": "服饰",
+          "count": 7
+        },
+        {
+          "value": "美妆",
+          "count": 7
+        }
+      ],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "units",
+      "inferred_type": "numeric",
+      "non_missing": 33,
+      "missing": 1,
+      "missing_pct": 0.029412,
+      "unique": 5,
+      "unique_pct": 0.151515,
+      "type_valid_pct": 0.969697,
+      "top_values": [],
+      "flags": [
+        "has_missing",
+        "invalid_numeric"
+      ],
+      "stats": {
+        "valid": 32,
+        "invalid": 1,
+        "min": 1.0,
+        "p25": 1.0,
+        "median": 1.0,
+        "p75": 2.0,
+        "max": 4.0,
+        "mean": 1.625,
+        "std": 0.7806247497997998,
+        "zeros": 0,
+        "negatives": 0,
+        "outliers": 1,
+        "outlier_pct": 0.03125
+      },
+      "date": null,
+      "invalid_examples": [
+        "待确认"
+      ]
+    },
+    {
+      "name": "amount_cny",
+      "inferred_type": "numeric",
+      "non_missing": 33,
+      "missing": 1,
+      "missing_pct": 0.029412,
+      "unique": 32,
+      "unique_pct": 0.969697,
+      "type_valid_pct": 0.969697,
+      "top_values": [],
+      "flags": [
+        "has_missing",
+        "invalid_numeric"
+      ],
+      "stats": {
+        "valid": 32,
+        "invalid": 1,
+        "min": 199.0,
+        "p25": 473.0,
+        "median": 1548.5,
+        "p75": 2823.75,
+        "max": 5999.0,
+        "mean": 1956.25,
+        "std": 1666.327675421314,
+        "zeros": 0,
+        "negatives": 0,
+        "outliers": 0,
+        "outlier_pct": 0.0
+      },
+      "date": null,
+      "invalid_examples": [
+        "退款"
+      ]
+    },
+    {
+      "name": "discount_rate",
+      "inferred_type": "numeric",
+      "non_missing": 32,
+      "missing": 2,
+      "missing_pct": 0.058824,
+      "unique": 5,
+      "unique_pct": 0.15625,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": {
+        "valid": 32,
+        "invalid": 0,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.05,
+        "p75": 0.1,
+        "max": 0.2,
+        "mean": 0.071875,
+        "std": 0.06366108996082301,
+        "zeros": 10,
+        "negatives": 0,
+        "outliers": 0,
+        "outlier_pct": 0.0
+      },
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "delivery_days",
+      "inferred_type": "numeric",
+      "non_missing": 33,
+      "missing": 1,
+      "missing_pct": 0.029412,
+      "unique": 11,
+      "unique_pct": 0.333333,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": {
+        "valid": 33,
+        "invalid": 0,
+        "min": 0.0,
+        "p25": 2.0,
+        "median": 3.0,
+        "p75": 5.0,
+        "max": 60.0,
+        "mean": 5.181818181818182,
+        "std": 9.916177616017006,
+        "zeros": 2,
+        "negatives": 0,
+        "outliers": 1,
+        "outlier_pct": 0.030303
+      },
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "rating",
+      "inferred_type": "numeric",
+      "non_missing": 32,
+      "missing": 2,
+      "missing_pct": 0.058824,
+      "unique": 5,
+      "unique_pct": 0.15625,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": {
+        "valid": 32,
+        "invalid": 0,
+        "min": 1.0,
+        "p25": 4.0,
+        "median": 4.0,
+        "p75": 5.0,
+        "max": 5.0,
+        "mean": 4.03125,
+        "std": 0.9837547649185746,
+        "zeros": 0,
+        "negatives": 0,
+        "outliers": 3,
+        "outlier_pct": 0.09375
+      },
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "country",
+      "inferred_type": "text",
+      "non_missing": 33,
+      "missing": 1,
+      "missing_pct": 0.029412,
+      "unique": 1,
+      "unique_pct": 0.030303,
+      "type_valid_pct": null,
+      "top_values": [
+        {
+          "value": "中国",
+          "count": 33
+        }
+      ],
+      "flags": [
+        "has_missing",
+        "constant"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "cs_note",
+      "inferred_type": "text",
+      "non_missing": 11,
+      "missing": 23,
+      "missing_pct": 0.676471,
+      "unique": 9,
+      "unique_pct": 0.818182,
+      "type_valid_pct": null,
+      "top_values": [
+        {
+          "value": "包装破损",
+          "count": 2
+        },
+        {
+          "value": "门店自提",
+          "count": 2
+        },
+        {
+          "value": "物流慢",
+          "count": 1
+        },
+        {
+          "value": "送货晚了两天",
+          "count": 1
+        },
+        {
+          "value": "电话回访后解决",
+          "count": 1
+        }
+      ],
+      "flags": [
+        "mostly_missing"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    }
+  ],
+  "issues": [
+    {
+      "severity": "high",
+      "column": null,
+      "title": "1 行整行为空",
+      "detail": "这 1 行的所有列都是空值或缺失标记。",
+      "recommendation": "确认是否为导出空白行或分隔符错误；修复数据源后再分析。"
+    },
+    {
+      "severity": "medium",
+      "column": null,
+      "title": "1 行完全重复（2.9%）",
+      "detail": "按去首尾空白后的所有列逐行比较（保留首次出现的行）。",
+      "recommendation": "确认这些行是真实重复事件还是重复导入；通用模式不去判断业务主键。"
+    },
+    {
+      "severity": "medium",
+      "column": "order_date",
+      "title": "列「order_date」有 1 个无法解析的日期",
+      "detail": "示例：2026-13-40。",
+      "recommendation": "统一日期格式、时区和导出边界；跨地区数据要确认日月顺序。"
+    },
+    {
+      "severity": "medium",
+      "column": "units",
+      "title": "列「units」有 1 个非数值内容",
+      "detail": "非数值示例：待确认。",
+      "recommendation": "确认单位、货币、千分位等口径；不要直接把这些行按 0 计入统计。"
+    },
+    {
+      "severity": "medium",
+      "column": "amount_cny",
+      "title": "列「amount_cny」有 1 个非数值内容",
+      "detail": "非数值示例：退款。",
+      "recommendation": "确认单位、货币、千分位等口径；不要直接把这些行按 0 计入统计。"
+    },
+    {
+      "severity": "medium",
+      "column": "country",
+      "title": "列「country」只有一个非空取值",
+      "detail": "在 33 个非空值中只有 1 个不同取值。",
+      "recommendation": "确认字段是否已失效；常量列对分析和区分维度贡献很低。"
+    },
+    {
+      "severity": "medium",
+      "column": "cs_note",
+      "title": "列「cs_note」缺失 67.6%",
+      "detail": "23 / 34 行为空或缺失标记。",
+      "recommendation": "确认缺失是业务含义还是采集问题；在业务定义明确前不要自动填 0。"
+    }
+  ],
+  "contract": {
+    "name": "shipment-delivery-standard",
+    "version": "1.0",
+    "description": "运单交付验收：清洗后质量分≥90、人工复核队列≤25%、至少1行分析就绪；通用体检卫生分≥80。partial 模式按可用字段评估。",
+    "default_mode": "auto",
+    "source": "contracts\\shipment_contract.json"
+  },
+  "gates": {
+    "passed": true,
+    "items": [
+      {
+        "id": "min_generic_hygiene",
+        "label": "通用体检卫生分",
+        "actual": 94.5,
+        "actual_text": "94.50",
+        "requirement": ">= 80.00",
+        "passed": true
+      }
+    ]
+  }
+}

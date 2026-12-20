@@ -1,0 +1,2 @@
+﻿severity,code,file,row,entity,message,recommendation
+warning,DISR_SUMMARY_SELF_LOOP,london_transport_disruptions_summary.txt,,,中断摘要中有两端站点相同的记录（如 DISR338 wimbledon→wimbledon）；需业务确认是站内中断还是记录错误,确认该中断是否应为站内事件；若是录入错误，修正源数据或排除该 DISR 后重跑。

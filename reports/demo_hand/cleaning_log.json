@@ -1,0 +1,29 @@
+{
+  "rows_in": 10,
+  "columns_in": 16,
+  "field_fixes": {
+    "shipment_id_normalized": 0,
+    "booking_id_normalized": 0,
+    "status_canonicalized": 3,
+    "vendor_name_canonicalized": 8,
+    "origin_country_canonicalized": 0,
+    "destination_country_canonicalized": 5,
+    "priority_canonicalized": 1,
+    "on_time_flag_recomputed": 0
+  },
+  "exact_duplicates_removed": 1,
+  "conflicting_duplicate_groups": 1,
+  "conflicting_duplicate_rows_removed": 1,
+  "quarantined": 4,
+  "rule_failures": {
+    "delivered_missing_delivery_date": 1,
+    "invalid_date:order_date": 1,
+    "invalid_numeric:weight_kg": 1,
+    "missing_required:order_date": 1,
+    "missing_required:weight_kg": 1,
+    "non_delivered_with_delivery_date": 1
+  },
+  "rows_out": 4,
+  "rows_after_dedupe": 8,
+  "rule_failures_total_rows": 4
+}

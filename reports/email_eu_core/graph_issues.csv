@@ -1,0 +1,2 @@
+﻿severity,code,file,row,entity,message,recommendation
+info,SELF_LOOPS_ALLOWED,email-Eu-core.txt,,,边表 email 有 642 条自环，profile 允许自环（已计入边数，不扣分）。,确认自环在业务上是否有意义（例如自己给自己发邮件）；若只是导出异常则修正后重跑。

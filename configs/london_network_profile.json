@@ -1,0 +1,27 @@
+{
+  "name": "london-multiplex-transport",
+  "version": "1.0",
+  "description": "London Multiplex Transport（De Domenico et al.）数据集验收 profile：369 站点、503 条原始线路边、13 条线路、325 个中断场景；坐标限定在大伦敦范围。",
+  "expected_raw_lines": [
+    "bakerloo",
+    "central",
+    "circle",
+    "district",
+    "hammersmith&city",
+    "jubilee",
+    "metropolitan",
+    "northern",
+    "overground",
+    "piccadilly",
+    "victoria",
+    "waterloo&city",
+    "dlr"
+  ],
+  "expected_node_count": 369,
+  "expected_raw_edge_count": 503,
+  "expected_aggregated_layer_count": 3,
+  "expected_multiplex_edge_count": 441,
+  "expected_disruption_count": 325,
+  "lat_range": [51.0, 52.0],
+  "lon_range": [-1.0, 1.0]
+}

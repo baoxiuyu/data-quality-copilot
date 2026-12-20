@@ -1,0 +1,83 @@
+{
+  "source_rows": 10324,
+  "direct_drop_rows": 4920,
+  "unresolved_origin_rows": 1018,
+  "unresolved_origin_sites": [
+    {
+      "site": "Alere Medical Co., Ltd.",
+      "rows": 478
+    },
+    {
+      "site": "Trinity Biotech, Plc",
+      "rows": 357
+    },
+    {
+      "site": "Chembio Diagnostics Sys. Inc.",
+      "rows": 119
+    },
+    {
+      "site": "Bio-Rad Laboratories",
+      "rows": 29
+    },
+    {
+      "site": "Not Applicable",
+      "rows": 12
+    },
+    {
+      "site": "Orasure Technologies, Inc",
+      "rows": 6
+    },
+    {
+      "site": "bioLytical Laboratories",
+      "rows": 5
+    },
+    {
+      "site": "INVERNESS ANY",
+      "rows": 3
+    },
+    {
+      "site": "Human Diagnostic",
+      "rows": 3
+    },
+    {
+      "site": "ABBSP",
+      "rows": 1
+    },
+    {
+      "site": "BUNDI INTERNATIONAL DIAGNOSTICS LTD",
+      "rows": 1
+    },
+    {
+      "site": "INVERNESS ORGENICS LINE",
+      "rows": 1
+    },
+    {
+      "site": "Premier Medical Corporation",
+      "rows": 1
+    },
+    {
+      "site": "ABBVIE Labs North Chicago US",
+      "rows": 1
+    },
+    {
+      "site": "Access BIO, L.C.",
+      "rows": 1
+    }
+  ],
+  "date_blank_counts": {
+    "order_date": 1021,
+    "ship_date": 328,
+    "promised_date": 0,
+    "delivery_date": 0
+  },
+  "mapping": {
+    "order_date": "PQ First Sent to Client Date",
+    "ship_date": "PO Sent to Vendor Date (shipment initiation proxy)",
+    "promised_date": "Scheduled Delivery Date",
+    "delivery_date": "Delivered to Client Date",
+    "customer_id": "Country (client grouping surrogate)",
+    "vendor_id": "SCMS-V### generated",
+    "origin_country": "Manufacturing Site, explicit locations only",
+    "status": "Delivered (all rows have Delivered to Client Date)"
+  }
+}

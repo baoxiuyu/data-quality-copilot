@@ -1,0 +1,11 @@
+shipment_id,booking_id,order_date,ship_date,promised_date,delivery_date,customer_id,vendor_id,vendor_name,origin_country,destination_country,status,quantity,weight_kg,cost_usd,priority
+SHIP-1001,BK-1001,2025-02-01,2025-02-02,2025-02-10,2025-02-09,CUST-01,VEND-01,Global Freight Co.,China,United States,Delivered,10,120,500,High
+SHIP-1001,BK-1001,2025-02-01,2025-02-02,2025-02-10,2025-02-11,CUST-01,VEND-01,Global Freight Co.,China,US,Delivered,10,120,500,High
+SHIP-1002,BK-1002,2025-02-03,2025-02-04,2025-02-12,2025-02-11,CUST-02,VEND-04,Pacific Link,China,US,delivered,5,80,300,Medium
+SHIP-1003,BK-1003,2025-02-05,2025-02-06,2025-02-15,,CUST-03,VEND-02,Blue Ocean Logistics,China,US,Delivered,6,50,200,Low
+SHIP-1004,BK-1004,2025-02-07,2025-02-08,2025-02-14,2025-02-16,CUST-04,VEND-05,Atlas Air,China,Germany,in transit,7,70,400,High
+SHIP-1005,BK-1005,2025-02-09,2025-02-10,2025-02-17,2025-02-16,CUST-05,VEND-03,Ningbo Star,China,US,Delivered,8,Weight Captured Separately,500,P1
+SHIP-1006,BK-1006,not-a-date,2025-02-12,2025-02-20,2025-02-19,CUST-06,VEND-06,Rhine-Danube,China,Japan,Delivered,9,90,450,Low
+SHIP-1007,BK-1007,2025-02-11,2025-02-12,2025-02-20,2025-02-19,CUST-07,VEND-07,Saigon Express,China,Singapore,Delivered,12,110,600,Medium
+SHIP-1002,BK-1002,2025-02-03,2025-02-04,2025-02-12,2025-02-11,CUST-02,VEND-04,Pacific Link,China,US,delivered,5,80,300,Medium
+SHIP-1008,BK-1008,2025-02-13,2025-02-14,2025-02-22,2025-02-21,CUST-08,VEND-08,NorthSeaConsolidators,China,Vietnam,Delivered,14,130,700,High

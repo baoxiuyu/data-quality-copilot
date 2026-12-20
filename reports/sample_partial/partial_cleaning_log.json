@@ -1,0 +1,52 @@
+{
+  "rows_in": 740,
+  "columns_in": 8,
+  "fields_present": [
+    "shipment_id",
+    "order_date",
+    "ship_date",
+    "promised_date",
+    "delivery_date",
+    "customer_id",
+    "vendor_name",
+    "status"
+  ],
+  "fields_missing": [
+    "booking_id",
+    "vendor_id",
+    "origin_country",
+    "destination_country",
+    "quantity",
+    "weight_kg",
+    "cost_usd",
+    "priority",
+    "delay_reason",
+    "on_time_flag"
+  ],
+  "field_fixes": {
+    "status_canonicalized": 483,
+    "vendor_name_canonicalized": 526,
+    "shipment_id_normalized": 18
+  },
+  "exact_duplicates_removed": 20,
+  "conflicting_duplicate_groups": 0,
+  "conflicting_duplicate_rows_removed": 0,
+  "quarantined": 43,
+  "rule_failures": {
+    "delivered_missing_delivery_date": 14,
+    "date_order:promised_before_order": 5,
+    "date_order:delivery_before_ship": 4,
+    "date_order:ship_before_order": 4,
+    "non_delivered_with_delivery_date": 4,
+    "invalid_date:order_date": 3,
+    "unknown_status": 3,
+    "invalid_date:delivery_date": 2,
+    "invalid_date:promised_date": 2,
+    "invalid_date:ship_date": 2,
+    "unknown_vendor": 2
+  },
+  "warnings": [],
+  "rows_after_dedupe": 720,
+  "rows_out": 677,
+  "rule_failures_total_rows": 43
+}

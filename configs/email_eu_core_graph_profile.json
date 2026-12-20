@@ -1,0 +1,35 @@
+{
+  "layout": "table-graph",
+  "name": "email-eu-core",
+  "version": "1.0",
+  "description": "SNAP email-Eu-core 有向邮件网络：1005 个机构成员、25571 条有向边、42 个部门标签；用于演示通用图数据校验器。",
+  "source": "SNAP email-Eu-core network (https://snap.stanford.edu/data/email-Eu-core.html)；Yin et al. KDD 2017 / Leskovec et al. TKDD 2007。",
+  "directed": true,
+  "allow_self_loops": true,
+  "nodes": {
+    "path": "email-Eu-core-department-labels.txt",
+    "delimiter": "whitespace",
+    "encoding": "auto",
+    "no_header": true,
+    "columns": ["node_id", "department"],
+    "id_column": "node_id",
+    "label_column": "department"
+  },
+  "edges": [
+    {
+      "name": "email",
+      "path": "email-Eu-core.txt",
+      "delimiter": "whitespace",
+      "encoding": "auto",
+      "no_header": true,
+      "columns": ["source", "target"],
+      "source_column": "source",
+      "target_column": "target"
+    }
+  ],
+  "expectations": {
+    "node_count": 1005,
+    "edge_count": 25571,
+    "edge_counts": {"email": 25571}
+  }
+}

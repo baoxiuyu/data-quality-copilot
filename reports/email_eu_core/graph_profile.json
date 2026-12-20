@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "generated_at": "2026-12-17T07:49:01+00:00",
+    "version": "0.6.0",
+    "mode": "network",
+    "layout": "table-graph"
+  },
+  "graph_profile": {
+    "layout": "table-graph",
+    "name": "email-eu-core",
+    "version": "1.0",
+    "description": "SNAP email-Eu-core 有向邮件网络：1005 个机构成员、25571 条有向边、42 个部门标签；用于演示通用图数据校验器。",
+    "source": "SNAP email-Eu-core network (https://snap.stanford.edu/data/email-Eu-core.html)；Yin et al. KDD 2017 / Leskovec et al. TKDD 2007。",
+    "directed": true,
+    "allow_self_loops": true,
+    "nodes": {
+      "path": "email-Eu-core-department-labels.txt",
+      "delimiter": "whitespace",
+      "encoding": "auto",
+      "no_header": true,
+      "columns": [
+        "node_id",
+        "department"
+      ],
+      "id_column": "node_id",
+      "label_column": "department"
+    },
+    "edges": [
+      {
+        "name": "email",
+        "path": "email-Eu-core.txt",
+        "delimiter": "whitespace",
+        "encoding": "auto",
+        "no_header": true,
+        "columns": [
+          "source",
+          "target"
+        ],
+        "source_column": "source",
+        "target_column": "target"
+      }
+    ],
+    "expectations": {
+      "node_count": 1005,
+      "edge_count": 25571,
+      "edge_counts": {
+        "email": 25571
+      }
+    }
+  },
+  "dataset": {
+    "root": "data\\external\\email_eu_core",
+    "name": "email_eu_core",
+    "note": "SNAP email-Eu-core 公开数据集（非交通网络示例）"
+  },
+  "summary": {
+    "nodes": 1005,
+    "edges": 25571,
+    "edge_tables": 1,
+    "isolated_nodes": 0,
+    "self_loops": 642,
+    "duplicate_edges": 0,
+    "node_table_present": true,
+    "quality_score": 100.0,
+    "issue_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 1
+    },
+    "checks": {
+      "pass": 7,
+      "warn": 0,
+      "fail": 0,
+      "skip": 3
+    }
+  },
+  "nodes": {
+    "present": true,
+    "source": "file",
+    "count": 1005,
+    "unique_ids": 1005,
+    "duplicate_ids": 0,
+    "empty_ids": 0,
+    "unique_labels": 42,
+    "coordinates": null
+  },
+  "edges": [
+    {
+      "name": "email",
+      "path": "email-Eu-core.txt",
+      "rows": 25571,
+      "duplicates": 0,
+      "self_loops": 642,
+      "empty_endpoints": 0,
+      "unknown_endpoints": 0,
+      "weights": null,
+      "layers": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "files",
+      "label": "文件读取与 schema",
+      "status": "pass",
+      "detail": "所有声明的节点/边表文件均可读取。"
+    },
+    {
+      "id": "node_ids",
+      "label": "节点 ID 唯一性与完整性",
+      "status": "pass",
+      "detail": "1,005 个唯一节点 ID，无空值。"
+    },
+    {
+      "id": "node_coordinates",
+      "label": "节点坐标（如配置）",
+      "status": "skip",
+      "detail": "profile 未配置坐标列。"
+    },
+    {
+      "id": "endpoints",
+      "label": "边端点非空与引用完整",
+      "status": "pass",
+      "detail": "25,571 条边；端点引用检查通过。"
+    },
+    {
+      "id": "duplicates",
+      "label": "重复边",
+      "status": "pass",
+      "detail": "无重复边。"
+    },
+    {
+      "id": "self_loops",
+      "label": "自环",
+      "status": "pass",
+      "detail": "允许自环；共 642 条。"
+    },
+    {
+      "id": "weights",
+      "label": "权重（如配置）",
+      "status": "skip",
+      "detail": "profile 未配置权重列。"
+    },
+    {
+      "id": "layers",
+      "label": "关系层（如配置）",
+      "status": "skip",
+      "detail": "profile 未配置关系层。"
+    },
+    {
+      "id": "counts",
+      "label": "profile 期望数量",
+      "status": "pass",
+      "detail": "节点数/边数与 profile 期望一致。"
+    },
+    {
+      "id": "coverage",
+      "label": "孤立节点",
+      "status": "pass",
+      "detail": "所有节点都出现在至少一条边中。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "info",
+      "code": "SELF_LOOPS_ALLOWED",
+      "message": "边表 email 有 642 条自环，profile 允许自环（已计入边数，不扣分）。",
+      "file": "email-Eu-core.txt",
+      "row": null,
+      "entity": "",
+      "recommendation": "确认自环在业务上是否有意义（例如自己给自己发邮件）；若只是导出异常则修正后重跑。"
+    }
+  ],
+  "files": [
+    {
+      "kind": "nodes",
+      "path": "email-Eu-core-department-labels.txt",
+      "role": "节点表"
+    },
+    {
+      "kind": "edges",
+      "name": "email",
+      "path": "email-Eu-core.txt",
+      "role": "边表：email"
+    }
+  ],
+  "source_hashes": {
+    "email-Eu-core-department-labels.txt": "015c8cee3eb7d15a03d1c5ceed87a9dc0964c978c16db01542e5ff8b93741c6d",
+    "email-Eu-core.txt": "52583871255368570372333457e854951e7e85f30cab4aa1afc5f5ce3cc1d2f8"
+  },
+  "contract": {
+    "name": "network-release-standard",
+    "version": "1.0",
+    "description": "网络数据集发布门槛：网络质量分 ≥ 95，且结构性/引用性错误必须为 0；1 条业务确认告警（如站内中断记录）不影响放行。",
+    "default_mode": "auto",
+    "source": "contracts\\network_contract.json"
+  },
+  "gates": {
+    "passed": true,
+    "items": [
+      {
+        "id": "min_network_score",
+        "label": "网络质量分",
+        "actual": 100.0,
+        "actual_text": "100.00",
+        "requirement": ">= 95.00",
+        "passed": true
+      },
+      {
+        "id": "max_network_errors",
+        "label": "结构/引用错误数",
+        "actual": 0,
+        "actual_text": "0",
+        "requirement": "<= 0",
+        "passed": true
+      }
+    ]
+  }
+}

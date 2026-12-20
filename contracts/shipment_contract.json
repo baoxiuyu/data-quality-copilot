@@ -1,0 +1,16 @@
+{
+  "name": "shipment-delivery-standard",
+  "version": "1.0",
+  "description": "运单交付验收：清洗后质量分≥90、人工复核队列≤25%、至少1行分析就绪；通用体检卫生分≥80。partial 模式按可用字段评估。",
+  "default_mode": "auto",
+  "partial": {
+    "min_fields": 5,
+    "require_core_fields": true
+  },
+  "gates": {
+    "min_clean_quality": 90,
+    "max_quarantine_rate": 0.25,
+    "min_clean_rows": 1,
+    "min_generic_hygiene": 80
+  }
+}

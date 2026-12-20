@@ -1,0 +1,479 @@
+{
+  "meta": {
+    "version": "0.6.0",
+    "generated_at": "2026-12-17T07:48:48+00:00",
+    "mode": "generic"
+  },
+  "dataset": {
+    "name": "scms_direct_drop_mapped.csv",
+    "path": "data\\scms_direct_drop_mapped.csv",
+    "note": "USAID SCMS Direct Drop 子集，强制通用体检",
+    "encoding": "utf-8-sig",
+    "delimiter": ","
+  },
+  "summary": {
+    "rows": 4920,
+    "columns": 18,
+    "cells": 88560,
+    "missing_cells": 17127,
+    "missing_pct": 0.193394,
+    "complete_rows": 0,
+    "rows_with_missing": 4920,
+    "empty_rows": 0,
+    "duplicate_rows": 0,
+    "duplicate_pct": 0.0,
+    "rows_after_dedupe": 4920,
+    "memory_mb": 5.115,
+    "type_counts": {
+      "numeric": 4,
+      "date": 4,
+      "text": 7,
+      "empty": 3
+    },
+    "validity": 1.0,
+    "completeness": 0.806606,
+    "uniqueness": 1.0,
+    "hygiene_score": 90.3,
+    "issue_counts": {
+      "high": 3,
+      "medium": 3,
+      "low": 0,
+      "info": 0
+    }
+  },
+  "columns": [
+    {
+      "name": "shipment_id",
+      "inferred_type": "numeric",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 4920,
+      "unique_pct": 1.0,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [],
+      "stats": {
+        "valid": 4920,
+        "invalid": 0,
+        "min": -82256.0,
+        "p25": -61281.25,
+        "median": -38794.5,
+        "p75": -16555.25,
+        "max": -1.0,
+        "mean": -38947.70548780488,
+        "std": 24874.672675855363,
+        "zeros": 0,
+        "negatives": 4920,
+        "outliers": 0,
+        "outlier_pct": 0.0
+      },
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "booking_id",
+      "inferred_type": "numeric",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2816,
+      "unique_pct": 0.572358,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [],
+      "stats": {
+        "valid": 4920,
+        "invalid": 0,
+        "min": -296470.0,
+        "p25": -215370.0,
+        "median": -133595.0,
+        "p75": -54187.5,
+        "max": -1.0,
+        "mean": -137739.17886178862,
+        "std": 87026.79600272854,
+        "zeros": 0,
+        "negatives": 4920,
+        "outliers": 0,
+        "outlier_pct": 0.0
+      },
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "order_date",
+      "inferred_type": "date",
+      "non_missing": 3899,
+      "missing": 1021,
+      "missing_pct": 0.20752,
+      "unique": 563,
+      "unique_pct": 0.144396,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": null,
+      "date": {
+        "valid": 3899,
+        "invalid": 0,
+        "min": "2009-01-04",
+        "max": "2015-07-07",
+        "span_days": 2375
+      },
+      "invalid_examples": []
+    },
+    {
+      "name": "ship_date",
+      "inferred_type": "date",
+      "non_missing": 4592,
+      "missing": 328,
+      "missing_pct": 0.066667,
+      "unique": 895,
+      "unique_pct": 0.194904,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": null,
+      "date": {
+        "valid": 4592,
+        "invalid": 0,
+        "min": "2006-04-19",
+        "max": "2015-08-24",
+        "span_days": 3414
+      },
+      "invalid_examples": []
+    },
+    {
+      "name": "promised_date",
+      "inferred_type": "date",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1499,
+      "unique_pct": 0.304675,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [],
+      "stats": null,
+      "date": {
+        "valid": 4920,
+        "invalid": 0,
+        "min": "2006-05-02",
+        "max": "2015-09-14",
+        "span_days": 3422
+      },
+      "invalid_examples": []
+    },
+    {
+      "name": "delivery_date",
+      "inferred_type": "date",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1581,
+      "unique_pct": 0.321341,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [],
+      "stats": null,
+      "date": {
+        "valid": 4920,
+        "invalid": 0,
+        "min": "2006-05-02",
+        "max": "2015-09-14",
+        "span_days": 3422
+      },
+      "invalid_examples": []
+    },
+    {
+      "name": "customer_id",
+      "inferred_type": "text",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 40,
+      "unique_pct": 0.00813,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "vendor_id",
+      "inferred_type": "numeric",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 72,
+      "unique_pct": 0.014634,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [],
+      "stats": {
+        "valid": 4920,
+        "invalid": 0,
+        "min": -72.0,
+        "p25": -59.0,
+        "median": -51.0,
+        "p75": -22.0,
+        "max": -1.0,
+        "mean": -40.50833333333333,
+        "std": 20.665815900073195,
+        "zeros": 0,
+        "negatives": 4920,
+        "outliers": 0,
+        "outlier_pct": 0.0
+      },
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "vendor_name",
+      "inferred_type": "text",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 72,
+      "unique_pct": 0.014634,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "origin_country",
+      "inferred_type": "text",
+      "non_missing": 3902,
+      "missing": 1018,
+      "missing_pct": 0.206911,
+      "unique": 21,
+      "unique_pct": 0.005382,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [
+        "has_missing"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "destination_country",
+      "inferred_type": "text",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 40,
+      "unique_pct": 0.00813,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "status",
+      "inferred_type": "text",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1,
+      "unique_pct": 0.000203,
+      "type_valid_pct": null,
+      "top_values": [
+        {
+          "value": "Delivered",
+          "count": 4920
+        }
+      ],
+      "flags": [
+        "constant"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "quantity",
+      "inferred_type": "numeric",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2240,
+      "unique_pct": 0.455285,
+      "type_valid_pct": 1.0,
+      "top_values": [],
+      "flags": [],
+      "stats": {
+        "valid": 4920,
+        "invalid": 0,
+        "min": 1.0,
+        "p25": 120.0,
+        "median": 1235.0,
+        "p75": 7042.0,
+        "max": 515000.0,
+        "mean": 11108.769105691057,
+        "std": 30630.30806470879,
+        "zeros": 0,
+        "negatives": 0,
+        "outliers": 759,
+        "outlier_pct": 0.154268
+      },
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "weight_kg",
+      "inferred_type": "text",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2069,
+      "unique_pct": 0.420528,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "cost_usd",
+      "inferred_type": "text",
+      "non_missing": 4920,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3126,
+      "unique_pct": 0.635366,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "priority",
+      "inferred_type": "empty",
+      "non_missing": 0,
+      "missing": 4920,
+      "missing_pct": 1.0,
+      "unique": 0,
+      "unique_pct": 0.0,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [
+        "empty"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "delay_reason",
+      "inferred_type": "empty",
+      "non_missing": 0,
+      "missing": 4920,
+      "missing_pct": 1.0,
+      "unique": 0,
+      "unique_pct": 0.0,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [
+        "empty"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    },
+    {
+      "name": "on_time_flag",
+      "inferred_type": "empty",
+      "non_missing": 0,
+      "missing": 4920,
+      "missing_pct": 1.0,
+      "unique": 0,
+      "unique_pct": 0.0,
+      "type_valid_pct": null,
+      "top_values": [],
+      "flags": [
+        "empty"
+      ],
+      "stats": null,
+      "date": null,
+      "invalid_examples": []
+    }
+  ],
+  "issues": [
+    {
+      "severity": "high",
+      "column": "priority",
+      "title": "列「priority」整列为空",
+      "detail": "缺失 4920 / 4920 行（100%）。",
+      "recommendation": "确认字段是否应该存在；若字段废弃，建议在数据字典标注或删除。"
+    },
+    {
+      "severity": "high",
+      "column": "delay_reason",
+      "title": "列「delay_reason」整列为空",
+      "detail": "缺失 4920 / 4920 行（100%）。",
+      "recommendation": "确认字段是否应该存在；若字段废弃，建议在数据字典标注或删除。"
+    },
+    {
+      "severity": "high",
+      "column": "on_time_flag",
+      "title": "列「on_time_flag」整列为空",
+      "detail": "缺失 4920 / 4920 行（100%）。",
+      "recommendation": "确认字段是否应该存在；若字段废弃，建议在数据字典标注或删除。"
+    },
+    {
+      "severity": "medium",
+      "column": "order_date",
+      "title": "列「order_date」缺失 20.8%",
+      "detail": "1021 / 4920 行为空或缺失标记。",
+      "recommendation": "确认缺失是否随机；若会影响指标计算，建议在报告或看板中标注口径。"
+    },
+    {
+      "severity": "medium",
+      "column": "origin_country",
+      "title": "列「origin_country」缺失 20.7%",
+      "detail": "1018 / 4920 行为空或缺失标记。",
+      "recommendation": "确认缺失是否随机；若会影响指标计算，建议在报告或看板中标注口径。"
+    },
+    {
+      "severity": "medium",
+      "column": "status",
+      "title": "列「status」只有一个非空取值",
+      "detail": "在 4920 个非空值中只有 1 个不同取值。",
+      "recommendation": "确认字段是否已失效；常量列对分析和区分维度贡献很低。"
+    }
+  ],
+  "contract": {
+    "name": "scms-direct-drop-subset",
+    "version": "1.0",
+    "description": "USAID SCMS Direct Drop 历史子集的宽松验收集：质量分≥80、人工复核占比≤70%、至少1,000行可就绪；通用体检卫生分≥70。用于演示“同一条规则不表示所有源系统都适用”。",
+    "default_mode": "auto",
+    "source": "contracts\\scms_contract.json"
+  },
+  "gates": {
+    "passed": true,
+    "items": [
+      {
+        "id": "min_generic_hygiene",
+        "label": "通用体检卫生分",
+        "actual": 90.3,
+        "actual_text": "90.30",
+        "requirement": ">= 70.00",
+        "passed": true
+      }
+    ]
+  }
+}

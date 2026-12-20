@@ -1,0 +1,44 @@
+﻿shipment_id,order_date,ship_date,promised_date,delivery_date,customer_id,vendor_name,status,quarantine_reasons
+SHP-2025-0036,2025-05-09,2025-05-13,2025-05-26,2025-05-12,CUST-07,Rhine-Danube Forwarding,Delivered,date_order:delivery_before_ship
+SHP-2025-0068,2025-02-16,2025-02-20,2025-02-13,2025-03-09,CUST-22,BlueOcean Logistics,Delivered,date_order:promised_before_order
+SHP-2025-0105,2025-12-06,2025-12-07,2025-12-26,,CUST-10,Atlas Air Cargo,Delivered,delivered_missing_delivery_date
+SHP-2025-0114,2025-04-09,2025-04-14,,2025-04-30,CUST-19,North Sea Consolidators,Delivered,invalid_date:promised_date
+SHP-2025-0126,2025-11-27,2025-11-29,2025-12-13,2025-11-28,CUST-12,Global Freight Co.,Delivered,date_order:delivery_before_ship
+SHP-2025-0127,2025-03-08,2025-03-13,2025-03-22,2025-03-22,CUST-13,Ningbo Star Shipping,Cancelled,non_delivered_with_delivery_date
+SHP-2025-0129,2025-10-07,2025-10-05,2025-10-28,,CUST-23,Ningbo Star Shipping,In Transit,date_order:ship_before_order
+SHP-2025-0130,2025-03-15,2025-03-16,2025-03-30,,CUST-04,Rhine-Danube Forwarding,Pending Review,unknown_status
+SHP-2025-0178,2025-08-12,2025-08-17,2025-08-26,,CUST-12,North Sea Consolidators,Delivered,delivered_missing_delivery_date
+SHP-2025-0179,2025-02-06,2025-02-09,2025-02-15,,CUST-16,Atlas Air Cargo,Delivered,delivered_missing_delivery_date
+SHP-2025-0185,2025-02-17,2025-02-20,2025-02-27,2025-02-27,CUST-16,BlueOcean Logistics,Cancelled,non_delivered_with_delivery_date
+SHP-2025-0188,2025-08-15,2025-08-17,2025-09-03,2025-08-16,CUST-16,Rhine-Danube Forwarding,Delivered,date_order:delivery_before_ship
+SHP-2025-0189,2025-02-27,2025-02-27,2025-02-24,2025-03-04,CUST-23,Saigon Port Express,Delivered,date_order:promised_before_order
+SHP-2025-0205,2025-02-16,2025-02-14,2025-03-10,2025-03-09,CUST-21,Rhine-Danube Forwarding,Delivered,date_order:ship_before_order
+SHP-2025-0222,2025-08-24,2025-08-25,2025-09-01,2025-09-03,CUST-05,Ningbo Star Shipping,Cancelled,non_delivered_with_delivery_date
+SHP-2025-0242,2025-01-08,2025-01-11,2025-01-22,2025-01-10,CUST-02,Ningbo Star Shipping,Delivered,date_order:delivery_before_ship
+SHP-2025-0255,2025-05-15,2025-05-20,2025-05-12,,CUST-06,Pacific Link Logistics,Exception,date_order:promised_before_order
+SHP-2025-0276,2025-11-17,2025-11-18,2025-12-04,,CUST-24,Ningbo Star Shipping,Delivered,delivered_missing_delivery_date
+SHP-2025-0277,2025-10-25,2025-10-26,2025-10-22,2025-11-13,CUST-22,Global Freight Co.,Delivered,date_order:promised_before_order
+SHP-2025-0340,,2025-05-03,2025-05-08,2025-05-06,CUST-02,Pacific Link Logistics,Delivered,invalid_date:order_date
+SHP-2025-0390,2025-07-28,2025-07-28,2025-08-13,2025-08-13,CUST-07,Mystery Logistics,Delivered,unknown_vendor
+SHP-2025-0395,2025-07-01,2025-07-01,2025-07-15,,CUST-04,Rhine-Danube Forwarding,Delivered,invalid_date:delivery_date;delivered_missing_delivery_date
+SHP-2025-0407,2025-12-11,2025-12-11,2025-12-08,2025-12-18,CUST-12,Atlas Air Cargo,Delivered,date_order:promised_before_order
+SHP-2025-0423,2025-11-19,2025-11-17,2025-12-10,2025-12-08,CUST-20,Ningbo Star Shipping,Delivered,date_order:ship_before_order
+SHP-2025-0426,,2025-10-10,2025-10-20,,CUST-16,Saigon Port Express,Delivered,delivered_missing_delivery_date
+SHP-2025-0443,2025-04-12,2025-04-12,2025-04-21,,CUST-22,North Sea Consolidators,Delivered,delivered_missing_delivery_date
+SHP-2025-0446,2025-05-26,2025-05-26,2025-06-07,,CUST-08,BlueOcean Logistics,Delivered,invalid_date:delivery_date;delivered_missing_delivery_date
+SHP-2025-0457,2025-04-07,,2025-04-19,2025-04-16,CUST-23,Atlas Air Cargo,Delivered,invalid_date:ship_date
+SHP-2025-0463,,2025-08-02,2025-08-10,,CUST-21,Global Freight Co.,Delivered,delivered_missing_delivery_date
+SHP-2025-0472,2025-07-23,,2025-08-04,,CUST-21,Ningbo Star Shipping,In Transit,invalid_date:ship_date
+SHP-2025-0483,2025-02-01,2025-02-05,2025-02-21,,CUST-08,North Sea Consolidators,Delivered,delivered_missing_delivery_date
+SHP-2025-0487,2025-10-11,2025-10-14,2025-10-21,,CUST-14,BlueOcean Logistics,Delivered,delivered_missing_delivery_date
+SHP-2025-0489,,2025-09-29,2025-10-08,2025-10-08,CUST-21,Atlas Air Cargo,Delivered,invalid_date:order_date
+SHP-2025-0507,2025-10-18,2025-10-23,,2025-11-08,CUST-18,Atlas Air Cargo,Cancelled,non_delivered_with_delivery_date
+SHP-2025-0551,2025-09-21,2025-09-24,2025-10-09,,CUST-02,Atlas Air Cargo,Delivered,delivered_missing_delivery_date
+SHP-2025-0576,2025-11-16,2025-11-21,2025-11-29,,CUST-20,BlueOcean Logistics,Delivered,delivered_missing_delivery_date
+SHP-2025-0577,2025-04-18,2025-04-16,2025-05-02,2025-04-30,CUST-19,Saigon Port Express,Delivered,date_order:ship_before_order
+SHP-2025-0616,2025-11-21,2025-11-26,2025-12-10,2025-12-10,CUST-24,Mystery Logistics,Delivered,unknown_vendor
+SHP-2025-0635,,2025-11-20,2025-12-02,,CUST-05,Global Freight Co.,In Transit,invalid_date:order_date
+SHP-2025-0654,2025-02-04,2025-02-06,2025-02-22,2025-02-21,CUST-18,BlueOcean Logistics,Pending Review,unknown_status
+SHP-2025-0681,2025-11-25,2025-11-29,2025-12-04,2025-12-04,CUST-02,Ningbo Star Shipping,Pending Review,unknown_status
+SHP-2025-0687,2025-09-06,2025-09-08,,,CUST-14,Pacific Link Logistics,Exception,invalid_date:promised_date
+SHP-2025-0715,,2025-07-30,2025-08-11,,CUST-23,Rhine-Danube Forwarding,Delivered,delivered_missing_delivery_date

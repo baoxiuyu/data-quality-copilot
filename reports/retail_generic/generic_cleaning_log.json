@@ -1,0 +1,14 @@
+{
+  "rows_in": 34,
+  "rows_out": 33,
+  "exact_duplicates_removed": 1,
+  "operations": [
+    "strip surrounding whitespace",
+    "drop exact duplicate rows"
+  ],
+  "did_not_do": [
+    "no numeric/date coercion",
+    "no null filling",
+    "no business-key dedupe"
+  ]
+}

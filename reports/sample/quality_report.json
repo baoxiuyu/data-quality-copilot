@@ -1,0 +1,440 @@
+{
+  "meta": {
+    "version": "0.6.0",
+    "generated_at": "2026-12-17T07:48:39+00:00",
+    "mode": "shipment",
+    "llm": {
+      "engine": "offline-template",
+      "mode": "offline",
+      "model": null
+    }
+  },
+  "dataset": {
+    "name": "shipments_raw.csv",
+    "synthetic": true,
+    "path": "data\\shipments_raw.csv",
+    "encoding": "utf-8-sig",
+    "delimiter": ","
+  },
+  "quality": {
+    "raw": {
+      "stage": "raw",
+      "rows": 740,
+      "columns": 14,
+      "weights": {
+        "completeness": 0.35,
+        "validity": 0.25,
+        "uniqueness": 0.2,
+        "consistency": 0.2
+      },
+      "completeness": 0.994498,
+      "validity": 0.956757,
+      "uniqueness": 0.972973,
+      "consistency": 0.895946,
+      "overall": 96.1,
+      "missing_by_column": {
+        "shipment_id": 0,
+        "booking_id": 0,
+        "order_date": 14,
+        "ship_date": 8,
+        "promised_date": 11,
+        "status": 0,
+        "quantity": 0,
+        "weight_kg": 3,
+        "cost_usd": 2,
+        "customer_id": 7,
+        "vendor_id": 2,
+        "vendor_name": 3,
+        "origin_country": 4,
+        "destination_country": 3
+      },
+      "rule_failures": {
+        "missing_required_rows": 57,
+        "invalid_date_rows": 9,
+        "invalid_numeric_rows": 15,
+        "domain_violation_rows": 0,
+        "unknown_status_rows": 3,
+        "unknown_country_rows": 2,
+        "unknown_vendor_rows": 3,
+        "date_order_violation_rows": 10,
+        "status_date_violation_rows": 22,
+        "on_time_flag_mismatch_rows": 9,
+        "duplicate_shipment_id_rows": 40
+      },
+      "missing_cells": 57
+    },
+    "clean": {
+      "stage": "clean",
+      "rows": 617,
+      "columns": 14,
+      "weights": {
+        "completeness": 0.35,
+        "validity": 0.25,
+        "uniqueness": 0.2,
+        "consistency": 0.2
+      },
+      "completeness": 1.0,
+      "validity": 1.0,
+      "uniqueness": 1.0,
+      "consistency": 1.0,
+      "overall": 100.0,
+      "missing_by_column": {
+        "shipment_id": 0,
+        "booking_id": 0,
+        "order_date": 0,
+        "ship_date": 0,
+        "promised_date": 0,
+        "status": 0,
+        "quantity": 0,
+        "weight_kg": 0,
+        "cost_usd": 0,
+        "customer_id": 0,
+        "vendor_id": 0,
+        "vendor_name": 0,
+        "origin_country": 0,
+        "destination_country": 0
+      },
+      "rule_failures": {
+        "missing_required_rows": 0,
+        "invalid_date_rows": 0,
+        "invalid_numeric_rows": 0,
+        "domain_violation_rows": 0,
+        "unknown_status_rows": 0,
+        "unknown_country_rows": 0,
+        "unknown_vendor_rows": 0,
+        "date_order_violation_rows": 0,
+        "status_date_violation_rows": 0,
+        "on_time_flag_mismatch_rows": 0,
+        "duplicate_shipment_id_rows": 0
+      },
+      "missing_cells": 0
+    }
+  },
+  "cleaning": {
+    "rows_in": 740,
+    "columns_in": 18,
+    "field_fixes": {
+      "shipment_id_normalized": 18,
+      "booking_id_normalized": 8,
+      "status_canonicalized": 483,
+      "vendor_name_canonicalized": 529,
+      "origin_country_canonicalized": 549,
+      "destination_country_canonicalized": 556,
+      "priority_canonicalized": 567,
+      "on_time_flag_recomputed": 9
+    },
+    "exact_duplicates_removed": 14,
+    "conflicting_duplicate_groups": 6,
+    "conflicting_duplicate_rows_removed": 6,
+    "quarantined": 103,
+    "rule_failures": {
+      "missing_required:order_date": 17,
+      "delivered_missing_delivery_date": 14,
+      "missing_required:promised_date": 12,
+      "missing_required:ship_date": 10,
+      "missing_required:cost_usd": 6,
+      "missing_required:customer_id": 6,
+      "unknown_country:origin_country": 6,
+      "date_order:promised_before_order": 5,
+      "date_order:delivery_before_ship": 4,
+      "date_order:ship_before_order": 4,
+      "invalid_numeric:cost_usd": 4,
+      "missing_required:origin_country": 4,
+      "missing_required:weight_kg": 4,
+      "non_delivered_with_delivery_date": 4,
+      "nonpositive:quantity": 4,
+      "nonpositive:weight_kg": 4,
+      "invalid_date:order_date": 3,
+      "missing_required:destination_country": 3,
+      "unknown_country:destination_country": 3,
+      "unknown_status": 3,
+      "invalid_date:delivery_date": 2,
+      "invalid_date:promised_date": 2,
+      "invalid_date:ship_date": 2,
+      "invalid_numeric:quantity": 2,
+      "missing_required:quantity": 2,
+      "missing_required:vendor_id": 2,
+      "negative:cost_usd": 2,
+      "unknown_vendor": 2,
+      "invalid_numeric:weight_kg": 1
+    },
+    "rows_out": 617,
+    "rows_after_dedupe": 720,
+    "rule_failures_total_rows": 103
+  },
+  "business": {
+    "total_shipments": 617,
+    "delivered_shipments": 484,
+    "on_time_shipments": 376,
+    "on_time_rate": 0.7769,
+    "late_shipments": 108,
+    "late_avg_delay_days": 4.38,
+    "avg_lead_time_days": 12.33,
+    "total_cost_usd": 1843836.69,
+    "total_weight_kg": 377908.5,
+    "status_counts": {
+      "Cancelled": 37,
+      "Delivered": 484,
+      "Exception": 35,
+      "In Transit": 61
+    },
+    "monthly": [
+      {
+        "month": "2025-01",
+        "delivered": 39,
+        "on_time": 26,
+        "on_time_rate": 0.6667,
+        "avg_lead_time_days": 13.08
+      },
+      {
+        "month": "2025-02",
+        "delivered": 53,
+        "on_time": 37,
+        "on_time_rate": 0.6981,
+        "avg_lead_time_days": 13.96
+      },
+      {
+        "month": "2025-03",
+        "delivered": 33,
+        "on_time": 29,
+        "on_time_rate": 0.8788,
+        "avg_lead_time_days": 11.76
+      },
+      {
+        "month": "2025-04",
+        "delivered": 35,
+        "on_time": 28,
+        "on_time_rate": 0.8,
+        "avg_lead_time_days": 13.14
+      },
+      {
+        "month": "2025-05",
+        "delivered": 39,
+        "on_time": 34,
+        "on_time_rate": 0.8718,
+        "avg_lead_time_days": 11.33
+      },
+      {
+        "month": "2025-06",
+        "delivered": 47,
+        "on_time": 36,
+        "on_time_rate": 0.766,
+        "avg_lead_time_days": 10.49
+      },
+      {
+        "month": "2025-07",
+        "delivered": 42,
+        "on_time": 31,
+        "on_time_rate": 0.7381,
+        "avg_lead_time_days": 10.83
+      },
+      {
+        "month": "2025-08",
+        "delivered": 52,
+        "on_time": 43,
+        "on_time_rate": 0.8269,
+        "avg_lead_time_days": 12.04
+      },
+      {
+        "month": "2025-09",
+        "delivered": 37,
+        "on_time": 32,
+        "on_time_rate": 0.8649,
+        "avg_lead_time_days": 11.38
+      },
+      {
+        "month": "2025-10",
+        "delivered": 34,
+        "on_time": 24,
+        "on_time_rate": 0.7059,
+        "avg_lead_time_days": 13.62
+      },
+      {
+        "month": "2025-11",
+        "delivered": 29,
+        "on_time": 23,
+        "on_time_rate": 0.7931,
+        "avg_lead_time_days": 14.28
+      },
+      {
+        "month": "2025-12",
+        "delivered": 44,
+        "on_time": 33,
+        "on_time_rate": 0.75,
+        "avg_lead_time_days": 12.68
+      }
+    ],
+    "vendors": [
+      {
+        "vendor": "Pacific Link Logistics",
+        "delivered": 48,
+        "on_time": 30,
+        "on_time_rate": 0.625
+      },
+      {
+        "vendor": "Atlas Air Cargo",
+        "delivered": 58,
+        "on_time": 40,
+        "on_time_rate": 0.6897
+      },
+      {
+        "vendor": "Saigon Port Express",
+        "delivered": 80,
+        "on_time": 59,
+        "on_time_rate": 0.7375
+      },
+      {
+        "vendor": "North Sea Consolidators",
+        "delivered": 51,
+        "on_time": 39,
+        "on_time_rate": 0.7647
+      },
+      {
+        "vendor": "Ningbo Star Shipping",
+        "delivered": 70,
+        "on_time": 54,
+        "on_time_rate": 0.7714
+      },
+      {
+        "vendor": "Global Freight Co.",
+        "delivered": 56,
+        "on_time": 45,
+        "on_time_rate": 0.8036
+      },
+      {
+        "vendor": "Rhine-Danube Forwarding",
+        "delivered": 56,
+        "on_time": 50,
+        "on_time_rate": 0.8929
+      },
+      {
+        "vendor": "BlueOcean Logistics",
+        "delivered": 65,
+        "on_time": 59,
+        "on_time_rate": 0.9077
+      }
+    ],
+    "delay_reasons": [
+      {
+        "reason": "Customs",
+        "count": 25
+      },
+      {
+        "reason": "Carrier",
+        "count": 24
+      },
+      {
+        "reason": "Port congestion",
+        "count": 24
+      },
+      {
+        "reason": "Documentation",
+        "count": 19
+      },
+      {
+        "reason": "Weather",
+        "count": 16
+      }
+    ]
+  },
+  "narrative": {
+    "executive_summary": "本批运单原始数据共 740 行。按 14 个必填业务字段计算，清洗前质量分 96.1，清洗后分析就绪集 617 行、质量分 100.0。流程规范化了日期、金额/数量和供应商/国家等口径，并隔离 103 行需人工复核的记录（去重移除 20 行）。业务侧，484 票已交付运单的平均准时率为 77.7%，最弱月份为 2025-01（66.7%）。供应商中 Pacific Link Logistics 的准时率最低（62.5%，48 票已交付）。",
+    "analysis": [
+      "完整性方面，必填字段共有 57 个空值，涉及 57 行；缺失最集中的字段为 order_date（14 处）、promised_date（11 处）、ship_date（8 处）、customer_id（7 处）。这类问题会直接影响准时率、核心节点字段和供应商分组口径的可比性，因此本流程将含有关键字段缺失的记录单独隔离，而不是带着空值进入分析。",
+      "在格式和规则层面，原始问题主要落在：status_date_violation_rows（22 行）、invalid_numeric_rows（15 行）、date_order_violation_rows（10 行）、invalid_date_rows（9 行）。清洗器将可确定的格式差异映射为标准值（如国家、供应商别名、状态大小写和日期格式），无法可靠修复的记录进入隔离表并保留原因。",
+      "业务侧，484 票已交付运单的准时率为 77.7%，平均运输周期为 12.33 天。最弱月份是 2025-01（66.7%，39 票已交付）。已交付运单中有 108 票延迟，平均延迟 4.38 天（仅对有实际延误的运单求平均）。",
+      "供应商维度，Pacific Link Logistics 的准时率最低（62.5%）；供应商之间的准时率差异应结合各家的票量和线路结构判断，不能只看一个百分比。 延迟原因中，“Customs”出现 25 次，优先用于复盘。"
+    ],
+    "key_findings": [
+      {
+        "severity": "high",
+        "title": "清洗流程把不可直接分析的数据变成了可复核的数据集",
+        "detail": "质量分由 96.1 提高到 100.0；去重移除 20 行，103 行被隔离并附带原因。"
+      },
+      {
+        "severity": "medium",
+        "title": "缺失最集中于 order_date",
+        "detail": "该字段空值 14 处；原始表必填字段共 57 个空值，涉及 57 行。"
+      },
+      {
+        "severity": "medium",
+        "title": "规则命中以格式与一致性问题为主",
+        "detail": "最高频的非缺失类问题为 status_date_violation_rows，共 22 行；详细计数见质量规则表。"
+      },
+      {
+        "severity": "info",
+        "title": "整体准时率与最弱月份",
+        "detail": "已交付运单准时率 77.7%，最低月份 2025-01 为 66.7%。"
+      },
+      {
+        "severity": "info",
+        "title": "供应商准时率存在差距",
+        "detail": "Pacific Link Logistics 的准时率最低，为 62.5%。"
+      }
+    ],
+    "recommendations": [
+      {
+        "title": "在入口处约束关键字段",
+        "detail": "针对本批缺失最集中的字段，在订单/运单录入和接口层增加必填、日期格式与数值范围校验；不要让质量问题只在下游报表阶段暴露。"
+      },
+      {
+        "title": "把别名映射做成受控参考表",
+        "detail": "供应商、国家、状态、优先级的口径统一应落到版本化参考表并指定负责人；清洗器只负责应用规则，规则变化需可审计。"
+      },
+      {
+        "title": "隔离表进入人工复核闭环",
+        "detail": "隔离记录带有明确原因，应由业务/运营确认后补录或作废；把复核结论回流到规则和源系统，而不是直接删除。"
+      },
+      {
+        "title": "建立周度运营视角",
+        "detail": "用同一套口径持续跟踪准时率、运输周期和供应商差异；先查票量足够且准时率偏低的月份和供应商，再回到线路和延迟原因调查。"
+      },
+      {
+        "title": "继续保留质量分的透明度",
+        "detail": "质量分是四项透明指标的加权结果，只适合做同一流程内的前后对比；若用于跨业务对比，应先统一权重、阈值和数据范围。"
+      }
+    ]
+  },
+  "mapping": {
+    "mode": "auto",
+    "path": null,
+    "applied": {},
+    "unmapped": []
+  },
+  "contract": {
+    "name": "shipment-delivery-standard",
+    "version": "1.0",
+    "description": "运单交付验收：清洗后质量分≥90、人工复核队列≤25%、至少1行分析就绪；通用体检卫生分≥80。partial 模式按可用字段评估。",
+    "default_mode": "auto",
+    "source": "contracts\\shipment_contract.json"
+  },
+  "gates": {
+    "passed": true,
+    "items": [
+      {
+        "id": "min_clean_quality",
+        "label": "清洗后质量分",
+        "actual": 100.0,
+        "actual_text": "100.00",
+        "requirement": ">= 90.00",
+        "passed": true
+      },
+      {
+        "id": "max_quarantine_rate",
+        "label": "人工复核队列占比",
+        "actual": 0.1392,
+        "actual_text": "13.9%",
+        "requirement": "<= 25.0%",
+        "passed": true
+      },
+      {
+        "id": "min_clean_rows",
+        "label": "分析就绪行数",
+        "actual": 617,
+        "actual_text": "617",
+        "requirement": ">= 1",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+﻿shipment_id,booking_id,order_date,ship_date,promised_date,delivery_date,customer_id,vendor_id,vendor_name,origin_country,destination_country,status,quantity,weight_kg,cost_usd,priority,delay_reason,on_time_flag,quarantine_reasons
+SHIP-1003,BK-1003,2025-02-05,2025-02-06,2025-02-15,,CUST-03,VEND-02,BlueOcean Logistics,China,United States,Delivered,6.0,50.0,200.0,Low,,,delivered_missing_delivery_date
+SHIP-1004,BK-1004,2025-02-07,2025-02-08,2025-02-14,2025-02-16,CUST-04,VEND-05,Atlas Air Cargo,China,Germany,In Transit,7.0,70.0,400.0,High,,,non_delivered_with_delivery_date
+SHIP-1005,BK-1005,2025-02-09,2025-02-10,2025-02-17,2025-02-16,CUST-05,VEND-03,Ningbo Star Shipping,China,United States,Delivered,8.0,,500.0,High,,Y,missing_required:weight_kg;invalid_numeric:weight_kg
+SHIP-1006,BK-1006,,2025-02-12,2025-02-20,2025-02-19,CUST-06,VEND-06,Rhine-Danube Forwarding,China,Japan,Delivered,9.0,90.0,450.0,Low,,Y,missing_required:order_date;invalid_date:order_date

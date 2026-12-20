@@ -1,0 +1,10 @@
+{
+  "name": "network-release-standard",
+  "version": "1.0",
+  "description": "网络数据集发布门槛：网络质量分 ≥ 95，且结构性/引用性错误必须为 0；1 条业务确认告警（如站内中断记录）不影响放行。",
+  "default_mode": "auto",
+  "gates": {
+    "min_network_score": 95,
+    "max_network_errors": 0
+  }
+}

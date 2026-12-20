@@ -1,0 +1,30 @@
+{
+  "seed": 20261217,
+  "base_rows": 720,
+  "output_rows": 740,
+  "injected": {
+    "missing_order_date": 14,
+    "missing_promised_date": 10,
+    "missing_ship_date": 8,
+    "missing_customer_id": 6,
+    "missing_origin_country": 4,
+    "missing_destination_country": 3,
+    "missing_vendor_name": 3,
+    "missing_vendor_id": 2,
+    "missing_weight_kg": 3,
+    "missing_cost_usd": 2,
+    "missing_delivery_date": 7,
+    "date_order_defects": 13,
+    "invalid_date_tokens": 9,
+    "invalid_numeric_tokens": 18,
+    "unknown_status": 3,
+    "unknown_country": 2,
+    "unknown_vendor": 2,
+    "cancelled_with_delivery_date": 4,
+    "delivered_missing_delivery_date": 5,
+    "on_time_flag_mismatch": 8,
+    "exact_duplicates": 14,
+    "conflicting_duplicates": 6
+  },
+  "note": "合成演示数据；不是真实客户或业务明细。"
+}

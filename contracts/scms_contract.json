@@ -1,0 +1,16 @@
+{
+  "name": "scms-direct-drop-subset",
+  "version": "1.0",
+  "description": "USAID SCMS Direct Drop 历史子集的宽松验收集：质量分≥80、人工复核占比≤70%、至少1,000行可就绪；通用体检卫生分≥70。用于演示“同一条规则不表示所有源系统都适用”。",
+  "default_mode": "auto",
+  "partial": {
+    "min_fields": 5,
+    "require_core_fields": true
+  },
+  "gates": {
+    "min_clean_quality": 80,
+    "max_quarantine_rate": 0.7,
+    "min_clean_rows": 1000,
+    "min_generic_hygiene": 70
+  }
+}

@@ -1,0 +1,853 @@
+{
+  "meta": {
+    "version": "0.6.0",
+    "generated_at": "2026-12-17T07:48:46+00:00",
+    "mode": "shipment",
+    "llm": {
+      "engine": "offline-template",
+      "mode": "offline",
+      "model": null
+    }
+  },
+  "dataset": {
+    "name": "scms_direct_drop_mapped.csv",
+    "synthetic": false,
+    "path": "data\\scms_direct_drop_mapped.csv",
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "note": "公开真实数据演示：USAID SCMS Delivery History Dataset；仅 Direct Drop 子集；字段由 prepare_scms_demo.py 适配"
+  },
+  "quality": {
+    "raw": {
+      "stage": "raw",
+      "rows": 4920,
+      "columns": 14,
+      "weights": {
+        "completeness": 0.35,
+        "validity": 0.25,
+        "uniqueness": 0.2,
+        "consistency": 0.2
+      },
+      "completeness": 0.965636,
+      "validity": 0.605894,
+      "uniqueness": 1.0,
+      "consistency": 0.779268,
+      "overall": 84.53,
+      "missing_by_column": {
+        "shipment_id": 0,
+        "booking_id": 0,
+        "order_date": 1021,
+        "ship_date": 328,
+        "promised_date": 0,
+        "status": 0,
+        "quantity": 0,
+        "weight_kg": 0,
+        "cost_usd": 0,
+        "customer_id": 0,
+        "vendor_id": 0,
+        "vendor_name": 0,
+        "origin_country": 1018,
+        "destination_country": 0
+      },
+      "rule_failures": {
+        "missing_required_rows": 1943,
+        "invalid_date_rows": 0,
+        "invalid_numeric_rows": 1939,
+        "domain_violation_rows": 0,
+        "unknown_status_rows": 0,
+        "unknown_country_rows": 0,
+        "unknown_vendor_rows": 0,
+        "date_order_violation_rows": 6,
+        "status_date_violation_rows": 5,
+        "on_time_flag_mismatch_rows": 0,
+        "duplicate_shipment_id_rows": 0
+      },
+      "missing_cells": 2367
+    },
+    "clean": {
+      "stage": "clean",
+      "rows": 1809,
+      "columns": 14,
+      "weights": {
+        "completeness": 0.35,
+        "validity": 0.25,
+        "uniqueness": 0.2,
+        "consistency": 0.2
+      },
+      "completeness": 1.0,
+      "validity": 1.0,
+      "uniqueness": 1.0,
+      "consistency": 1.0,
+      "overall": 100.0,
+      "missing_by_column": {
+        "shipment_id": 0,
+        "booking_id": 0,
+        "order_date": 0,
+        "ship_date": 0,
+        "promised_date": 0,
+        "status": 0,
+        "quantity": 0,
+        "weight_kg": 0,
+        "cost_usd": 0,
+        "customer_id": 0,
+        "vendor_id": 0,
+        "vendor_name": 0,
+        "origin_country": 0,
+        "destination_country": 0
+      },
+      "rule_failures": {
+        "missing_required_rows": 0,
+        "invalid_date_rows": 0,
+        "invalid_numeric_rows": 0,
+        "domain_violation_rows": 0,
+        "unknown_status_rows": 0,
+        "unknown_country_rows": 0,
+        "unknown_vendor_rows": 0,
+        "date_order_violation_rows": 0,
+        "status_date_violation_rows": 0,
+        "on_time_flag_mismatch_rows": 0,
+        "duplicate_shipment_id_rows": 0
+      },
+      "missing_cells": 0
+    }
+  },
+  "cleaning": {
+    "rows_in": 4920,
+    "columns_in": 18,
+    "field_fixes": {
+      "shipment_id_normalized": 0,
+      "booking_id_normalized": 0,
+      "status_canonicalized": 0,
+      "vendor_name_canonicalized": 70,
+      "origin_country_canonicalized": 0,
+      "destination_country_canonicalized": 0,
+      "priority_canonicalized": 0,
+      "on_time_flag_recomputed": 0
+    },
+    "exact_duplicates_removed": 0,
+    "conflicting_duplicate_groups": 0,
+    "conflicting_duplicate_rows_removed": 0,
+    "quarantined": 3111,
+    "rule_failures": {
+      "invalid_numeric:cost_usd": 1927,
+      "missing_required:cost_usd": 1927,
+      "invalid_numeric:weight_kg": 1900,
+      "missing_required:weight_kg": 1900,
+      "missing_required:order_date": 1021,
+      "missing_required:origin_country": 1018,
+      "unknown_country:origin_country": 1018,
+      "missing_required:ship_date": 328,
+      "date_order:delivery_before_ship": 5,
+      "date_order:ship_before_order": 5,
+      "date_order:promised_before_order": 1,
+      "nonpositive:weight_kg": 1
+    },
+    "rows_out": 1809,
+    "rows_after_dedupe": 4920,
+    "rule_failures_total_rows": 3111
+  },
+  "business": {
+    "total_shipments": 1809,
+    "delivered_shipments": 1809,
+    "on_time_shipments": 1685,
+    "on_time_rate": 0.9315,
+    "late_shipments": 124,
+    "late_avg_delay_days": 26.48,
+    "avg_lead_time_days": 127.2,
+    "total_cost_usd": 19908191.8,
+    "total_weight_kg": 4760171.0,
+    "status_counts": {
+      "Delivered": 1809
+    },
+    "monthly": [
+      {
+        "month": "2009-01",
+        "delivered": 9,
+        "on_time": 9,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 81.11
+      },
+      {
+        "month": "2009-02",
+        "delivered": 2,
+        "on_time": 2,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 236.0
+      },
+      {
+        "month": "2009-03",
+        "delivered": 2,
+        "on_time": 2,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 329.0
+      },
+      {
+        "month": "2009-05",
+        "delivered": 1,
+        "on_time": 1,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 51.0
+      },
+      {
+        "month": "2009-06",
+        "delivered": 32,
+        "on_time": 32,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 160.78
+      },
+      {
+        "month": "2009-07",
+        "delivered": 26,
+        "on_time": 26,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 116.0
+      },
+      {
+        "month": "2009-08",
+        "delivered": 36,
+        "on_time": 36,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 92.28
+      },
+      {
+        "month": "2009-09",
+        "delivered": 20,
+        "on_time": 20,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 132.4
+      },
+      {
+        "month": "2009-10",
+        "delivered": 31,
+        "on_time": 31,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 120.0
+      },
+      {
+        "month": "2009-11",
+        "delivered": 30,
+        "on_time": 23,
+        "on_time_rate": 0.7667,
+        "avg_lead_time_days": 129.5
+      },
+      {
+        "month": "2009-12",
+        "delivered": 24,
+        "on_time": 24,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 133.54
+      },
+      {
+        "month": "2010-01",
+        "delivered": 21,
+        "on_time": 19,
+        "on_time_rate": 0.9048,
+        "avg_lead_time_days": 85.71
+      },
+      {
+        "month": "2010-02",
+        "delivered": 17,
+        "on_time": 16,
+        "on_time_rate": 0.9412,
+        "avg_lead_time_days": 76.71
+      },
+      {
+        "month": "2010-03",
+        "delivered": 111,
+        "on_time": 77,
+        "on_time_rate": 0.6937,
+        "avg_lead_time_days": 152.13
+      },
+      {
+        "month": "2010-04",
+        "delivered": 14,
+        "on_time": 14,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 94.5
+      },
+      {
+        "month": "2010-05",
+        "delivered": 3,
+        "on_time": 3,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 80.67
+      },
+      {
+        "month": "2010-06",
+        "delivered": 45,
+        "on_time": 41,
+        "on_time_rate": 0.9111,
+        "avg_lead_time_days": 147.36
+      },
+      {
+        "month": "2010-07",
+        "delivered": 10,
+        "on_time": 10,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 70.6
+      },
+      {
+        "month": "2010-08",
+        "delivered": 75,
+        "on_time": 59,
+        "on_time_rate": 0.7867,
+        "avg_lead_time_days": 151.51
+      },
+      {
+        "month": "2010-09",
+        "delivered": 39,
+        "on_time": 37,
+        "on_time_rate": 0.9487,
+        "avg_lead_time_days": 138.56
+      },
+      {
+        "month": "2010-10",
+        "delivered": 14,
+        "on_time": 14,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 193.64
+      },
+      {
+        "month": "2010-11",
+        "delivered": 46,
+        "on_time": 36,
+        "on_time_rate": 0.7826,
+        "avg_lead_time_days": 162.65
+      },
+      {
+        "month": "2010-12",
+        "delivered": 13,
+        "on_time": 13,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 94.69
+      },
+      {
+        "month": "2011-01",
+        "delivered": 37,
+        "on_time": 37,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 120.95
+      },
+      {
+        "month": "2011-02",
+        "delivered": 11,
+        "on_time": 10,
+        "on_time_rate": 0.9091,
+        "avg_lead_time_days": 81.91
+      },
+      {
+        "month": "2011-03",
+        "delivered": 117,
+        "on_time": 101,
+        "on_time_rate": 0.8632,
+        "avg_lead_time_days": 185.51
+      },
+      {
+        "month": "2011-04",
+        "delivered": 26,
+        "on_time": 25,
+        "on_time_rate": 0.9615,
+        "avg_lead_time_days": 148.65
+      },
+      {
+        "month": "2011-05",
+        "delivered": 12,
+        "on_time": 11,
+        "on_time_rate": 0.9167,
+        "avg_lead_time_days": 88.75
+      },
+      {
+        "month": "2011-06",
+        "delivered": 31,
+        "on_time": 27,
+        "on_time_rate": 0.871,
+        "avg_lead_time_days": 119.77
+      },
+      {
+        "month": "2011-07",
+        "delivered": 9,
+        "on_time": 9,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 115.67
+      },
+      {
+        "month": "2011-08",
+        "delivered": 11,
+        "on_time": 10,
+        "on_time_rate": 0.9091,
+        "avg_lead_time_days": 90.0
+      },
+      {
+        "month": "2011-09",
+        "delivered": 14,
+        "on_time": 14,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 133.07
+      },
+      {
+        "month": "2011-10",
+        "delivered": 11,
+        "on_time": 11,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 114.45
+      },
+      {
+        "month": "2011-11",
+        "delivered": 11,
+        "on_time": 11,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 101.0
+      },
+      {
+        "month": "2011-12",
+        "delivered": 27,
+        "on_time": 25,
+        "on_time_rate": 0.9259,
+        "avg_lead_time_days": 89.81
+      },
+      {
+        "month": "2012-01",
+        "delivered": 25,
+        "on_time": 25,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 95.76
+      },
+      {
+        "month": "2012-02",
+        "delivered": 4,
+        "on_time": 4,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 56.5
+      },
+      {
+        "month": "2012-03",
+        "delivered": 15,
+        "on_time": 15,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 64.53
+      },
+      {
+        "month": "2012-04",
+        "delivered": 16,
+        "on_time": 16,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 114.12
+      },
+      {
+        "month": "2012-05",
+        "delivered": 28,
+        "on_time": 26,
+        "on_time_rate": 0.9286,
+        "avg_lead_time_days": 121.04
+      },
+      {
+        "month": "2012-06",
+        "delivered": 14,
+        "on_time": 13,
+        "on_time_rate": 0.9286,
+        "avg_lead_time_days": 49.14
+      },
+      {
+        "month": "2012-07",
+        "delivered": 41,
+        "on_time": 38,
+        "on_time_rate": 0.9268,
+        "avg_lead_time_days": 99.76
+      },
+      {
+        "month": "2012-08",
+        "delivered": 6,
+        "on_time": 6,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 77.83
+      },
+      {
+        "month": "2012-09",
+        "delivered": 8,
+        "on_time": 8,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 102.5
+      },
+      {
+        "month": "2012-10",
+        "delivered": 26,
+        "on_time": 26,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 140.58
+      },
+      {
+        "month": "2012-11",
+        "delivered": 4,
+        "on_time": 4,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 113.75
+      },
+      {
+        "month": "2012-12",
+        "delivered": 23,
+        "on_time": 21,
+        "on_time_rate": 0.913,
+        "avg_lead_time_days": 95.87
+      },
+      {
+        "month": "2013-01",
+        "delivered": 40,
+        "on_time": 40,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 115.6
+      },
+      {
+        "month": "2013-02",
+        "delivered": 18,
+        "on_time": 18,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 121.89
+      },
+      {
+        "month": "2013-03",
+        "delivered": 7,
+        "on_time": 7,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 128.29
+      },
+      {
+        "month": "2013-04",
+        "delivered": 29,
+        "on_time": 29,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 147.1
+      },
+      {
+        "month": "2013-05",
+        "delivered": 32,
+        "on_time": 32,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 126.81
+      },
+      {
+        "month": "2013-06",
+        "delivered": 18,
+        "on_time": 18,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 145.61
+      },
+      {
+        "month": "2013-07",
+        "delivered": 58,
+        "on_time": 57,
+        "on_time_rate": 0.9828,
+        "avg_lead_time_days": 116.5
+      },
+      {
+        "month": "2013-08",
+        "delivered": 59,
+        "on_time": 55,
+        "on_time_rate": 0.9322,
+        "avg_lead_time_days": 116.08
+      },
+      {
+        "month": "2013-10",
+        "delivered": 38,
+        "on_time": 38,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 134.32
+      },
+      {
+        "month": "2013-11",
+        "delivered": 7,
+        "on_time": 7,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 131.71
+      },
+      {
+        "month": "2013-12",
+        "delivered": 10,
+        "on_time": 10,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 105.1
+      },
+      {
+        "month": "2014-01",
+        "delivered": 17,
+        "on_time": 17,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 186.0
+      },
+      {
+        "month": "2014-02",
+        "delivered": 21,
+        "on_time": 21,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 116.14
+      },
+      {
+        "month": "2014-03",
+        "delivered": 51,
+        "on_time": 47,
+        "on_time_rate": 0.9216,
+        "avg_lead_time_days": 100.25
+      },
+      {
+        "month": "2014-04",
+        "delivered": 71,
+        "on_time": 68,
+        "on_time_rate": 0.9577,
+        "avg_lead_time_days": 110.62
+      },
+      {
+        "month": "2014-05",
+        "delivered": 17,
+        "on_time": 17,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 125.65
+      },
+      {
+        "month": "2014-06",
+        "delivered": 12,
+        "on_time": 12,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 112.33
+      },
+      {
+        "month": "2014-07",
+        "delivered": 31,
+        "on_time": 31,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 109.48
+      },
+      {
+        "month": "2014-08",
+        "delivered": 8,
+        "on_time": 8,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 226.75
+      },
+      {
+        "month": "2014-09",
+        "delivered": 25,
+        "on_time": 25,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 124.76
+      },
+      {
+        "month": "2014-10",
+        "delivered": 48,
+        "on_time": 47,
+        "on_time_rate": 0.9792,
+        "avg_lead_time_days": 121.48
+      },
+      {
+        "month": "2014-11",
+        "delivered": 10,
+        "on_time": 10,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 131.8
+      },
+      {
+        "month": "2014-12",
+        "delivered": 4,
+        "on_time": 4,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 74.0
+      },
+      {
+        "month": "2015-01",
+        "delivered": 23,
+        "on_time": 22,
+        "on_time_rate": 0.9565,
+        "avg_lead_time_days": 129.96
+      },
+      {
+        "month": "2015-02",
+        "delivered": 2,
+        "on_time": 2,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 94.0
+      },
+      {
+        "month": "2015-03",
+        "delivered": 1,
+        "on_time": 1,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 42.0
+      },
+      {
+        "month": "2015-04",
+        "delivered": 2,
+        "on_time": 2,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 50.0
+      },
+      {
+        "month": "2015-05",
+        "delivered": 2,
+        "on_time": 2,
+        "on_time_rate": 1.0,
+        "avg_lead_time_days": 41.0
+      }
+    ],
+    "vendors": [
+      {
+        "vendor": "Aurobindo Pharma Limited",
+        "delivered": 444,
+        "on_time": 371,
+        "on_time_rate": 0.8356
+      },
+      {
+        "vendor": "CIPLA LIMITED",
+        "delivered": 127,
+        "on_time": 109,
+        "on_time_rate": 0.8583
+      },
+      {
+        "vendor": "Orgenics, Ltd",
+        "delivered": 153,
+        "on_time": 137,
+        "on_time_rate": 0.8954
+      },
+      {
+        "vendor": "Standard Diagnostics, Inc.",
+        "delivered": 60,
+        "on_time": 56,
+        "on_time_rate": 0.9333
+      },
+      {
+        "vendor": "EMCURE PHARMACEUTICALS LTD",
+        "delivered": 31,
+        "on_time": 29,
+        "on_time_rate": 0.9355
+      },
+      {
+        "vendor": "STRIDES ARCOLAB LIMITED",
+        "delivered": 75,
+        "on_time": 72,
+        "on_time_rate": 0.96
+      },
+      {
+        "vendor": "SHANGHAI KEHUA BIOENGINEERING CO.,LTD.  (KHB)",
+        "delivered": 53,
+        "on_time": 51,
+        "on_time_rate": 0.9623
+      },
+      {
+        "vendor": "HETERO LABS LIMITED",
+        "delivered": 173,
+        "on_time": 171,
+        "on_time_rate": 0.9884
+      },
+      {
+        "vendor": "ABBVIE LOGISTICS (FORMERLY ABBOTT LOGISTICS BV)",
+        "delivered": 271,
+        "on_time": 268,
+        "on_time_rate": 0.9889
+      },
+      {
+        "vendor": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+        "delivered": 217,
+        "on_time": 216,
+        "on_time_rate": 0.9954
+      }
+    ],
+    "delay_reasons": []
+  },
+  "narrative": {
+    "executive_summary": "本批运单原始数据共 4920 行。按 14 个必填业务字段计算，清洗前质量分 84.5，清洗后分析就绪集 1809 行、质量分 100.0。流程规范化了日期、金额/数量和供应商/国家等口径，并隔离 3111 行需人工复核的记录（去重移除 0 行）。业务侧，1809 票已交付运单的平均准时率为 93.2%，最弱月份为 2010-03（69.4%）。供应商中 Aurobindo Pharma Limited 的准时率最低（83.6%，444 票已交付）。",
+    "analysis": [
+      "完整性方面，必填字段共有 2367 个空值，涉及 1943 行；缺失最集中的字段为 order_date（1021 处）、origin_country（1018 处）、ship_date（328 处）。这类问题会直接影响准时率、核心节点字段和供应商分组口径的可比性，因此本流程将含有关键字段缺失的记录单独隔离，而不是带着空值进入分析。",
+      "在格式和规则层面，原始问题主要落在：invalid_numeric_rows（1939 行）、date_order_violation_rows（6 行）、status_date_violation_rows（5 行）。清洗器将可确定的格式差异映射为标准值（如国家、供应商别名、状态大小写和日期格式），无法可靠修复的记录进入隔离表并保留原因。",
+      "业务侧，1809 票已交付运单的准时率为 93.2%，平均运输周期为 127.2 天。最弱月份是 2010-03（69.4%，111 票已交付）。已交付运单中有 124 票延迟，平均延迟 26.48 天（仅对有实际延误的运单求平均）。",
+      "供应商维度，Aurobindo Pharma Limited 的准时率最低（83.6%）；供应商之间的准时率差异应结合各家的票量和线路结构判断，不能只看一个百分比。"
+    ],
+    "key_findings": [
+      {
+        "severity": "high",
+        "title": "清洗流程把不可直接分析的数据变成了可复核的数据集",
+        "detail": "质量分由 84.5 提高到 100.0；去重移除 0 行，3111 行被隔离并附带原因。"
+      },
+      {
+        "severity": "medium",
+        "title": "缺失最集中于 order_date",
+        "detail": "该字段空值 1021 处；原始表必填字段共 2367 个空值，涉及 1943 行。"
+      },
+      {
+        "severity": "medium",
+        "title": "规则命中以格式与一致性问题为主",
+        "detail": "最高频的非缺失类问题为 invalid_numeric_rows，共 1939 行；详细计数见质量规则表。"
+      },
+      {
+        "severity": "info",
+        "title": "整体准时率与最弱月份",
+        "detail": "已交付运单准时率 93.2%，最低月份 2010-03 为 69.4%。"
+      },
+      {
+        "severity": "info",
+        "title": "供应商准时率存在差距",
+        "detail": "Aurobindo Pharma Limited 的准时率最低，为 83.6%。"
+      }
+    ],
+    "recommendations": [
+      {
+        "title": "在入口处约束关键字段",
+        "detail": "针对本批缺失最集中的字段，在订单/运单录入和接口层增加必填、日期格式与数值范围校验；不要让质量问题只在下游报表阶段暴露。"
+      },
+      {
+        "title": "把别名映射做成受控参考表",
+        "detail": "供应商、国家、状态、优先级的口径统一应落到版本化参考表并指定负责人；清洗器只负责应用规则，规则变化需可审计。"
+      },
+      {
+        "title": "隔离表进入人工复核闭环",
+        "detail": "隔离记录带有明确原因，应由业务/运营确认后补录或作废；把复核结论回流到规则和源系统，而不是直接删除。"
+      },
+      {
+        "title": "建立周度运营视角",
+        "detail": "用同一套口径持续跟踪准时率、运输周期和供应商差异；先查票量足够且准时率偏低的月份和供应商，再回到线路和延迟原因调查。"
+      },
+      {
+        "title": "继续保留质量分的透明度",
+        "detail": "质量分是四项透明指标的加权结果，只适合做同一流程内的前后对比；若用于跨业务对比，应先统一权重、阈值和数据范围。"
+      }
+    ]
+  },
+  "mapping": {
+    "mode": "auto",
+    "path": null,
+    "applied": {},
+    "unmapped": []
+  },
+  "contract": {
+    "name": "scms-direct-drop-subset",
+    "version": "1.0",
+    "description": "USAID SCMS Direct Drop 历史子集的宽松验收集：质量分≥80、人工复核占比≤70%、至少1,000行可就绪；通用体检卫生分≥70。用于演示“同一条规则不表示所有源系统都适用”。",
+    "default_mode": "auto",
+    "source": "contracts\\scms_contract.json"
+  },
+  "gates": {
+    "passed": true,
+    "items": [
+      {
+        "id": "min_clean_quality",
+        "label": "清洗后质量分",
+        "actual": 100.0,
+        "actual_text": "100.00",
+        "requirement": ">= 80.00",
+        "passed": true
+      },
+      {
+        "id": "max_quarantine_rate",
+        "label": "人工复核队列占比",
+        "actual": 0.6323,
+        "actual_text": "63.2%",
+        "requirement": "<= 70.0%",
+        "passed": true
+      },
+      {
+        "id": "min_clean_rows",
+        "label": "分析就绪行数",
+        "actual": 1809,
+        "actual_text": "1,809",
+        "requirement": ">= 1,000",
+        "passed": true
+      }
+    ]
+  }
+}

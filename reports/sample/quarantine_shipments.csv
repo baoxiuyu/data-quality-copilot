@@ -1,0 +1,104 @@
+﻿shipment_id,booking_id,order_date,ship_date,promised_date,delivery_date,customer_id,vendor_id,vendor_name,origin_country,destination_country,status,quantity,weight_kg,cost_usd,priority,delay_reason,on_time_flag,quarantine_reasons
+SHP-2025-0013,BK-2025-00013,,2025-05-04,2025-05-09,2025-05-06,CUST-17,VEND-03,Ningbo Star Shipping,Germany,United States,Delivered,21.0,438.8,1459.86,Medium,,Y,missing_required:order_date
+SHP-2025-0021,BK-2025-00021,,2025-10-13,2025-11-04,2025-11-03,CUST-16,VEND-03,Ningbo Star Shipping,Vietnam,Germany,Delivered,36.0,574.0,3839.4,Low,,Y,missing_required:order_date
+SHP-2025-0022,BK-2025-00022,2025-02-18,2025-02-19,2025-02-27,2025-02-24,,VEND-02,BlueOcean Logistics,China,Hong Kong,Delivered,24.0,958.9,3679.62,Low,,Y,missing_required:customer_id
+SHP-2025-0036,BK-2025-00036,2025-05-09,2025-05-13,2025-05-26,2025-05-12,CUST-07,VEND-06,Rhine-Danube Forwarding,China,Malaysia,Delivered,18.0,912.5,4493.11,Medium,,Y,date_order:delivery_before_ship
+SHP-2025-0042,BK-2025-00042,2025-01-04,2025-01-04,2025-01-24,2025-01-25,CUST-10,VEND-08,North Sea Consolidators,Vietnam,Netherlands,Delivered,14.0,-5.0,1845.61,High,Carrier,N,nonpositive:weight_kg
+SHP-2025-0059,BK-2025-00059,2025-08-04,2025-08-04,2025-08-21,2025-08-18,CUST-02,VEND-08,North Sea Consolidators,Vietnam,United States,Delivered,22.0,691.0,,Medium,,Y,missing_required:cost_usd;invalid_numeric:cost_usd
+SHP-2025-0068,BK-2025-00068,2025-02-16,2025-02-20,2025-02-13,2025-03-09,CUST-22,VEND-02,BlueOcean Logistics,Hong Kong,United States,Delivered,16.0,38.9,245.21,High,Port congestion,N,date_order:promised_before_order
+SHP-2025-0078,BK-2025-00078,2025-06-25,2025-06-26,,2025-07-03,CUST-10,VEND-02,BlueOcean Logistics,Japan,Netherlands,Delivered,26.0,166.8,766.73,Low,,,missing_required:promised_date
+SHP-2025-0100,BK-2025-00100,2025-02-10,2025-02-11,2025-03-03,2025-03-03,CUST-21,VEND-03,Ningbo Star Shipping,China,United Kingdom,Delivered,23.0,,2493.03,Low,,Y,missing_required:weight_kg
+SHP-2025-0105,BK-2025-00105,2025-12-06,2025-12-07,2025-12-26,,CUST-10,VEND-05,Atlas Air Cargo,China,United Kingdom,Delivered,1.0,268.6,1109.56,Medium,,,delivered_missing_delivery_date
+SHP-2025-0114,BK-2025-00114,2025-04-09,2025-04-14,,2025-04-30,CUST-19,VEND-08,North Sea Consolidators,China,United States,Delivered,7.0,1198.9,9523.33,Medium,Carrier,,missing_required:promised_date;invalid_date:promised_date
+SHP-2025-0118,BK-2025-00118,2025-09-16,2025-09-16,2025-09-30,2025-09-27,CUST-08,VEND-04,Pacific Link Logistics,China,Netherlands,Delivered,2.0,986.7,,Medium,,Y,missing_required:cost_usd
+SHP-2025-0122,BK-2025-00122,2025-03-03,2025-03-05,2025-03-17,2025-03-15,CUST-02,VEND-07,Saigon Port Express,China,United States,Delivered,21.0,-5.0,1709.8,Low,,Y,nonpositive:weight_kg
+SHP-2025-0126,BK-2025-00126,2025-11-27,2025-11-29,2025-12-13,2025-11-28,CUST-12,VEND-01,Global Freight Co.,United States,Hong Kong,Delivered,2.0,870.2,6141.06,Medium,,Y,date_order:delivery_before_ship
+SHP-2025-0127,BK-2025-00127,2025-03-08,2025-03-13,2025-03-22,2025-03-22,CUST-13,VEND-03,Ningbo Star Shipping,China,Japan,Cancelled,16.0,776.2,1976.03,High,,,non_delivered_with_delivery_date
+SHP-2025-0129,BK-2025-00129,2025-10-07,2025-10-05,2025-10-28,,CUST-23,VEND-03,Ningbo Star Shipping,Japan,Singapore,In Transit,23.0,829.7,1451.59,Medium,,,date_order:ship_before_order
+SHP-2025-0130,BK-2025-00130,2025-03-15,2025-03-16,2025-03-30,,CUST-04,VEND-06,Rhine-Danube Forwarding,,United States,Pending Review,32.0,616.0,4203.04,Medium,,,missing_required:origin_country;unknown_status;unknown_country:origin_country
+SHP-2025-0149,BK-2025-00149,2025-04-05,2025-04-10,2025-04-20,2025-04-22,CUST-02,VEND-06,Rhine-Danube Forwarding,Japan,Singapore,Delivered,,297.6,1559.68,Medium,Weather,N,missing_required:quantity;invalid_numeric:quantity
+SHP-2025-0153,BK-2025-00153,2025-04-24,2025-04-25,2025-05-12,2025-05-24,CUST-16,VEND-05,Atlas Air Cargo,China,United Kingdom,Delivered,20.0,0.0,-100.0,Medium,Documentation,N,nonpositive:weight_kg;negative:cost_usd
+SHP-2025-0161,BK-2025-00161,2025-03-25,2025-03-29,2025-04-10,2025-04-09,CUST-06,VEND-05,Atlas Air Cargo,Vietnam,Germany,Delivered,25.0,,101.73,Low,,Y,missing_required:weight_kg;invalid_numeric:weight_kg
+SHP-2025-0169,BK-2025-00169,2025-05-29,2025-05-31,2025-06-13,,,VEND-03,Ningbo Star Shipping,Vietnam,United States,Exception,24.0,320.3,993.3,Medium,,,missing_required:customer_id
+SHP-2025-0176,BK-2025-00176,2025-07-15,2025-07-17,2025-08-05,,CUST-15,VEND-03,Ningbo Star Shipping,Atlantis,Singapore,In Transit,5.0,713.2,4453.98,High,,,unknown_country:origin_country
+SHP-2025-0178,BK-2025-00178,2025-08-12,2025-08-17,2025-08-26,,CUST-12,VEND-08,North Sea Consolidators,Japan,Netherlands,Delivered,17.0,318.2,1483.55,Medium,,,delivered_missing_delivery_date
+SHP-2025-0179,BK-2025-00179,2025-02-06,2025-02-09,2025-02-15,,CUST-16,VEND-05,Atlas Air Cargo,China,Malaysia,Delivered,-3.0,1071.3,6824.84,High,,,nonpositive:quantity;delivered_missing_delivery_date
+SHP-2025-0181,BK-2025-00181,2025-10-17,2025-10-18,,,CUST-15,VEND-08,North Sea Consolidators,Hong Kong,United States,Cancelled,21.0,643.2,3919.86,Medium,,,missing_required:promised_date
+SHP-2025-0185,BK-2025-00185,2025-02-17,2025-02-20,2025-02-27,2025-02-27,CUST-16,VEND-02,BlueOcean Logistics,Vietnam,Netherlands,Cancelled,13.0,70.1,408.23,Low,,,non_delivered_with_delivery_date
+SHP-2025-0188,BK-2025-00188,2025-08-15,2025-08-17,2025-09-03,2025-08-16,CUST-16,VEND-06,Rhine-Danube Forwarding,,Netherlands,Delivered,34.0,63.2,379.86,Medium,,Y,missing_required:origin_country;unknown_country:origin_country;date_order:delivery_before_ship
+SHP-2025-0189,BK-2025-00189,2025-02-27,2025-02-27,2025-02-24,2025-03-04,CUST-23,VEND-07,Saigon Port Express,Japan,United States,Delivered,32.0,881.0,,High,,N,missing_required:cost_usd;invalid_numeric:cost_usd;date_order:promised_before_order
+SHP-2025-0205,BK-2025-00205,2025-02-16,2025-02-14,2025-03-10,2025-03-09,CUST-21,VEND-06,Rhine-Danube Forwarding,Hong Kong,Japan,Delivered,15.0,383.5,2124.16,High,,Y,date_order:ship_before_order
+SHP-2025-0214,BK-2025-00214,,2025-09-18,2025-09-25,,CUST-23,VEND-02,BlueOcean Logistics,Vietnam,Germany,Exception,17.0,745.9,2959.04,Medium,,,missing_required:order_date
+SHP-2025-0216,BK-2025-00216,2025-06-12,,2025-06-26,2025-06-24,CUST-11,VEND-05,Atlas Air Cargo,China,United States,Delivered,31.0,76.3,531.18,High,,Y,missing_required:ship_date
+SHP-2025-0222,BK-2025-00222,2025-08-24,2025-08-25,2025-09-01,2025-09-03,CUST-05,VEND-03,Ningbo Star Shipping,Hong Kong,United States,Cancelled,4.0,605.7,1901.29,Medium,Port congestion,,non_delivered_with_delivery_date
+SHP-2025-0225,BK-2025-00225,,2025-09-28,2025-10-13,2025-10-11,CUST-12,VEND-05,Atlas Air Cargo,Hong Kong,United Kingdom,Delivered,20.0,736.4,3339.57,Medium,,Y,missing_required:order_date
+SHP-2025-0230,BK-2025-00230,2025-02-10,2025-02-12,,2025-02-18,CUST-15,VEND-07,Saigon Port Express,Hong Kong,United States,Delivered,8.0,552.4,3511.58,Low,,,missing_required:promised_date
+SHP-2025-0232,BK-2025-00232,2025-07-31,2025-08-05,2025-08-13,,CUST-07,,North Sea Consolidators,Vietnam,Japan,Cancelled,2.0,724.1,1954.93,High,,,missing_required:vendor_id
+SHP-2025-0242,BK-2025-00242,2025-01-08,2025-01-11,2025-01-22,2025-01-10,CUST-02,VEND-03,Ningbo Star Shipping,Japan,Germany,Delivered,11.0,949.5,6264.8,Low,Carrier,Y,date_order:delivery_before_ship
+SHP-2025-0244,BK-2025-00244,2025-01-02,2025-01-04,2025-01-18,,CUST-11,VEND-04,Pacific Link Logistics,Atlantis,United States,Exception,36.0,903.2,6309.3,Medium,,,unknown_country:origin_country
+SHP-2025-0253,BK-2025-00253,2025-10-12,2025-10-17,,2025-10-30,CUST-17,VEND-08,North Sea Consolidators,China,United States,Delivered,35.0,906.9,3537.2,Medium,,,missing_required:promised_date
+SHP-2025-0255,BK-2025-00255,2025-05-15,2025-05-20,2025-05-12,,CUST-06,VEND-04,Pacific Link Logistics,Japan,United States,Exception,11.0,965.7,5779.07,Low,,,date_order:promised_before_order
+SHP-2025-0258,BK-2025-00258,,2025-05-25,2025-06-04,2025-06-02,CUST-05,VEND-05,Atlas Air Cargo,China,United Kingdom,Delivered,20.0,1129.5,6126.25,Medium,,Y,missing_required:order_date
+SHP-2025-0276,BK-2025-00276,2025-11-17,2025-11-18,2025-12-04,,CUST-24,VEND-03,Ningbo Star Shipping,Hong Kong,Germany,Delivered,2.0,819.8,5953.97,High,Customs,,delivered_missing_delivery_date
+SHP-2025-0277,BK-2025-00277,2025-10-25,2025-10-26,2025-10-22,2025-11-13,CUST-22,VEND-01,Global Freight Co.,Germany,United States,Delivered,19.0,648.1,3118.61,Medium,Weather,N,date_order:promised_before_order
+SHP-2025-0286,BK-2025-00286,2025-08-13,2025-08-13,2025-08-31,2025-08-30,CUST-03,,Atlas Air Cargo,Vietnam,United States,Delivered,31.0,659.5,4635.2,Medium,,Y,missing_required:vendor_id
+SHP-2025-0296,BK-2025-00296,2025-02-09,2025-02-12,,2025-02-20,CUST-07,VEND-06,Rhine-Danube Forwarding,United States,Netherlands,Delivered,22.0,1146.1,4631.69,Low,,,missing_required:promised_date
+SHP-2025-0301,BK-2025-00301,2025-12-04,,2025-12-21,2025-12-20,CUST-16,VEND-05,Atlas Air Cargo,Vietnam,Germany,Delivered,1.0,921.3,5903.89,Medium,,Y,missing_required:ship_date
+SHP-2025-0305,BK-2025-00305,2025-06-13,,2025-07-02,2025-06-29,CUST-03,VEND-03,Ningbo Star Shipping,Hong Kong,Netherlands,Delivered,12.0,286.5,1275.84,Low,,Y,missing_required:ship_date
+SHP-2025-0318,BK-2025-00318,,2025-10-28,2025-11-01,2025-11-01,CUST-15,VEND-03,Ningbo Star Shipping,Singapore,Germany,Delivered,35.0,967.8,5644.99,Medium,,Y,missing_required:order_date
+SHP-2025-0320,BK-2025-00320,2025-06-20,2025-06-21,2025-07-08,2025-07-08,CUST-04,VEND-05,Atlas Air Cargo,China,United Kingdom,Delivered,34.0,0.0,-100.0,High,,Y,nonpositive:weight_kg;negative:cost_usd
+SHP-2025-0321,BK-2025-00321,,2025-02-07,2025-02-13,,CUST-12,VEND-07,Saigon Port Express,United States,United Kingdom,Exception,12.0,105.5,593.19,Medium,,,missing_required:order_date
+SHP-2025-0340,BK-2025-00340,,2025-05-03,2025-05-08,2025-05-06,CUST-02,VEND-04,Pacific Link Logistics,Germany,United Kingdom,Delivered,26.0,540.7,2098.84,Low,,Y,missing_required:order_date;invalid_date:order_date
+SHP-2025-0341,BK-2025-00341,2025-07-28,2025-07-29,2025-08-10,2025-08-10,CUST-02,VEND-02,BlueOcean Logistics,China,United States,Delivered,0.0,696.7,4038.43,Low,,Y,nonpositive:quantity
+SHP-2025-0346,BK-2025-00346,,2025-07-14,2025-07-21,2025-07-21,CUST-14,VEND-05,Atlas Air Cargo,Hong Kong,United Kingdom,Delivered,2.0,810.2,3437.17,Medium,,Y,missing_required:order_date
+SHP-2025-0356,BK-2025-00356,2025-02-11,2025-02-15,2025-02-24,2025-03-01,CUST-08,VEND-07,Saigon Port Express,China,Germany,Delivered,-3.0,1019.0,7529.04,Low,Documentation,N,nonpositive:quantity
+SHP-2025-0384,BK-2025-00384,2025-08-14,2025-08-18,2025-09-03,2025-09-01,CUST-12,VEND-02,BlueOcean Logistics,Vietnam,,Delivered,19.0,206.0,875.7,Medium,,Y,missing_required:destination_country;unknown_country:destination_country
+SHP-2025-0390,BK-2025-00390,2025-07-28,2025-07-28,2025-08-13,2025-08-13,CUST-07,VEND-99,Mystery Logistics,Vietnam,United States,Delivered,18.0,744.5,3659.23,Low,,Y,unknown_vendor
+SHP-2025-0391,BK-2025-00391,2025-06-19,2025-06-20,,2025-07-06,CUST-14,VEND-01,Global Freight Co.,Hong Kong,United Kingdom,Delivered,23.0,858.0,4119.05,Low,,,missing_required:promised_date
+SHP-2025-0393,BK-2025-00393,,2025-09-13,2025-09-21,2025-09-19,CUST-16,VEND-02,BlueOcean Logistics,Vietnam,Germany,Delivered,11.0,66.0,248.25,Medium,,Y,missing_required:order_date
+SHP-2025-0395,BK-2025-00395,2025-07-01,2025-07-01,2025-07-15,,CUST-04,VEND-06,Rhine-Danube Forwarding,Vietnam,United States,Delivered,23.0,231.0,1310.46,Low,,,invalid_date:delivery_date;delivered_missing_delivery_date
+SHP-2025-0401,BK-2025-00401,2025-03-31,2025-04-03,2025-04-14,2025-04-16,CUST-09,VEND-07,Saigon Port Express,,Germany,Delivered,2.0,168.7,1243.74,Medium,Carrier,N,missing_required:origin_country;unknown_country:origin_country
+SHP-2025-0407,BK-2025-00407,2025-12-11,2025-12-11,2025-12-08,2025-12-18,CUST-12,VEND-05,Atlas Air Cargo,Singapore,Japan,Delivered,28.0,812.9,3075.46,Medium,,N,date_order:promised_before_order
+SHP-2025-0418,BK-2025-00418,2025-04-25,,2025-05-06,2025-05-04,CUST-19,VEND-05,Atlas Air Cargo,United States,Japan,Delivered,23.0,360.1,2865.66,Medium,,Y,missing_required:ship_date
+SHP-2025-0423,BK-2025-00423,2025-11-19,2025-11-17,2025-12-10,2025-12-08,CUST-20,VEND-03,Ningbo Star Shipping,China,United States,Delivered,5.0,346.0,2128.12,Medium,,Y,date_order:ship_before_order
+SHP-2025-0426,BK-2025-00426,,2025-10-10,2025-10-20,,CUST-16,VEND-07,Saigon Port Express,China,United States,Delivered,16.0,285.0,616.71,High,,,missing_required:order_date;delivered_missing_delivery_date
+SHP-2025-0440,BK-2025-00440,2025-01-18,2025-01-19,2025-02-06,2025-02-05,CUST-14,VEND-08,North Sea Consolidators,Vietnam,,Delivered,3.0,967.2,2346.02,Low,,Y,missing_required:destination_country;unknown_country:destination_country
+SHP-2025-0443,BK-2025-00443,2025-04-12,2025-04-12,2025-04-21,,CUST-22,VEND-08,North Sea Consolidators,United States,Malaysia,Delivered,36.0,374.0,1464.8,Medium,,,delivered_missing_delivery_date
+SHP-2025-0446,BK-2025-00446,2025-05-26,2025-05-26,2025-06-07,,CUST-08,VEND-02,BlueOcean Logistics,Singapore,United States,Delivered,26.0,561.3,3666.4,Medium,,,invalid_date:delivery_date;delivered_missing_delivery_date
+SHP-2025-0457,BK-2025-00457,2025-04-07,,2025-04-19,2025-04-16,CUST-23,VEND-05,Atlas Air Cargo,Vietnam,Netherlands,Delivered,2.0,222.6,923.67,Medium,,Y,missing_required:ship_date;invalid_date:ship_date
+SHP-2025-0458,BK-2025-00458,2025-04-19,2025-04-21,2025-04-30,2025-04-29,CUST-04,VEND-07,Saigon Port Express,Vietnam,Germany,Delivered,18.0,1019.2,,Medium,,Y,missing_required:cost_usd;invalid_numeric:cost_usd
+SHP-2025-0463,BK-2025-00463,,2025-08-02,2025-08-10,,CUST-21,VEND-01,Global Freight Co.,Vietnam,United Kingdom,Delivered,28.0,573.3,2042.32,Medium,,,missing_required:order_date;delivered_missing_delivery_date
+SHP-2025-0466,BK-2025-00466,2025-11-06,2025-11-10,,,CUST-24,VEND-08,North Sea Consolidators,China,United Kingdom,Exception,32.0,340.7,1253.14,High,,,missing_required:promised_date
+SHP-2025-0472,BK-2025-00472,2025-07-23,,2025-08-04,,CUST-21,VEND-03,Ningbo Star Shipping,Vietnam,United States,In Transit,31.0,192.8,815.07,Medium,,,missing_required:ship_date;invalid_date:ship_date
+SHP-2025-0483,BK-2025-00483,2025-02-01,2025-02-05,2025-02-21,,CUST-08,VEND-08,North Sea Consolidators,China,United States,Delivered,12.0,446.1,2894.67,Low,,,delivered_missing_delivery_date
+SHP-2025-0487,BK-2025-00487,2025-10-11,2025-10-14,2025-10-21,,CUST-14,VEND-02,BlueOcean Logistics,China,United States,Delivered,27.0,565.5,2892.42,Medium,,,delivered_missing_delivery_date
+SHP-2025-0489,BK-2025-00489,,2025-09-29,2025-10-08,2025-10-08,CUST-21,VEND-05,Atlas Air Cargo,United States,Netherlands,Delivered,32.0,963.7,4804.0,High,,Y,missing_required:order_date;invalid_date:order_date
+SHP-2025-0507,BK-2025-00507,2025-10-18,2025-10-23,,2025-11-08,CUST-18,VEND-05,Atlas Air Cargo,Netherlands,Hong Kong,Cancelled,4.0,1133.1,3029.03,Low,,,missing_required:promised_date;non_delivered_with_delivery_date
+SHP-2025-0510,BK-2025-00510,2025-01-04,2025-01-08,2025-01-25,2025-01-26,,VEND-07,Saigon Port Express,Singapore,United Kingdom,Delivered,2.0,1187.6,5080.46,Low,Documentation,N,missing_required:customer_id
+SHP-2025-0513,BK-2025-00513,2025-06-01,2025-06-03,2025-06-14,2025-06-12,CUST-23,VEND-01,Global Freight Co.,China,United Kingdom,Delivered,6.0,603.2,,Medium,,Y,missing_required:cost_usd
+SHP-2025-0531,BK-2025-00531,2025-07-22,2025-07-24,2025-07-31,2025-07-28,,VEND-02,BlueOcean Logistics,China,Germany,Delivered,31.0,304.5,2325.79,Low,,Y,missing_required:customer_id
+SHP-2025-0544,BK-2025-00544,2025-07-16,,2025-07-31,,CUST-14,VEND-07,Saigon Port Express,Vietnam,Netherlands,In Transit,28.0,1175.2,4751.14,Low,,,missing_required:ship_date
+SHP-2025-0546,BK-2025-00546,2025-11-17,2025-11-18,,2025-12-08,CUST-17,VEND-03,Ningbo Star Shipping,Vietnam,Netherlands,Delivered,31.0,308.7,832.71,Medium,,,missing_required:promised_date
+SHP-2025-0550,BK-2025-00550,2025-06-04,2025-06-09,2025-06-15,2025-06-15,,VEND-02,BlueOcean Logistics,Germany,United States,Delivered,24.0,776.4,5258.18,Low,,Y,missing_required:customer_id
+SHP-2025-0551,BK-2025-00551,2025-09-21,2025-09-24,2025-10-09,,CUST-02,VEND-05,Atlas Air Cargo,China,United States,Delivered,2.0,1119.5,4168.74,Medium,,,delivered_missing_delivery_date
+SHP-2025-0552,BK-2025-00552,2025-08-07,,2025-08-27,2025-09-01,CUST-06,VEND-07,Saigon Port Express,Hong Kong,United States,Delivered,12.0,64.9,477.95,Medium,Port congestion,N,missing_required:ship_date
+SHP-2025-0576,BK-2025-00576,2025-11-16,2025-11-21,2025-11-29,,CUST-20,VEND-02,BlueOcean Logistics,Japan,Singapore,Delivered,22.0,388.5,1188.29,High,,,delivered_missing_delivery_date
+SHP-2025-0577,BK-2025-00577,2025-04-18,2025-04-16,2025-05-02,2025-04-30,CUST-19,VEND-07,Saigon Port Express,Vietnam,United States,Delivered,22.0,1070.7,3672.88,Medium,,Y,date_order:ship_before_order
+SHP-2025-0580,BK-2025-00580,2025-08-12,2025-08-16,2025-08-28,2025-08-25,CUST-21,VEND-08,North Sea Consolidators,,Singapore,Delivered,9.0,366.3,2840.4,Low,,Y,missing_required:origin_country;unknown_country:origin_country
+SHP-2025-0583,BK-2025-00583,2025-11-10,2025-11-14,2025-12-02,2025-12-05,CUST-13,VEND-07,Saigon Port Express,China,Netherlands,Delivered,,314.7,1147.74,Medium,Customs,N,missing_required:quantity;invalid_numeric:quantity
+SHP-2025-0595,BK-2025-00595,,2025-07-31,2025-08-19,2025-08-17,CUST-12,VEND-02,BlueOcean Logistics,China,Singapore,Delivered,14.0,1039.9,3010.04,Medium,,Y,missing_required:order_date
+SHP-2025-0596,BK-2025-00596,2025-05-07,2025-05-11,2025-05-24,2025-05-25,CUST-21,VEND-05,Atlas Air Cargo,Singapore,United States,Delivered,0.0,16.8,164.56,High,Customs,N,nonpositive:quantity
+SHP-2025-0616,BK-2025-00616,2025-11-21,2025-11-26,2025-12-10,2025-12-10,CUST-24,VEND-99,Mystery Logistics,China,Japan,Delivered,32.0,821.4,3504.49,Low,,Y,unknown_vendor
+SHP-2025-0618,BK-2025-00618,2025-01-16,2025-01-18,2025-02-01,2025-02-06,CUST-12,VEND-07,Saigon Port Express,China,Germany,Delivered,36.0,991.1,,Low,Weather,N,missing_required:cost_usd;invalid_numeric:cost_usd
+SHP-2025-0634,BK-2025-00634,,2025-12-19,2026-01-03,2026-01-04,CUST-23,VEND-07,Saigon Port Express,China,Germany,Delivered,22.0,252.2,1040.18,Low,Carrier,N,missing_required:order_date
+SHP-2025-0635,BK-2025-00635,,2025-11-20,2025-12-02,,CUST-05,VEND-01,Global Freight Co.,Vietnam,Germany,In Transit,19.0,549.7,1139.25,Medium,,,missing_required:order_date;invalid_date:order_date
+SHP-2025-0639,BK-2025-00639,2025-11-30,,2025-12-14,2025-12-19,CUST-14,VEND-07,Saigon Port Express,China,Netherlands,Delivered,9.0,574.7,4019.2,Medium,Weather,N,missing_required:ship_date
+SHP-2025-0654,BK-2025-00654,2025-02-04,2025-02-06,2025-02-22,2025-02-21,CUST-18,VEND-02,BlueOcean Logistics,Hong Kong,Germany,Pending Review,8.0,987.7,4537.89,Medium,,,unknown_status
+SHP-2025-0655,BK-2025-00655,2025-04-02,2025-04-03,,,CUST-21,VEND-03,Ningbo Star Shipping,China,Hong Kong,In Transit,21.0,508.5,1914.92,Medium,,,missing_required:promised_date
+SHP-2025-0677,BK-2025-00677,2025-03-17,2025-03-18,2025-04-06,,CUST-10,VEND-07,Saigon Port Express,Vietnam,,In Transit,34.0,751.8,2578.03,High,,,missing_required:destination_country;unknown_country:destination_country
+SHP-2025-0681,BK-2025-00681,2025-11-25,2025-11-29,2025-12-04,2025-12-04,CUST-02,VEND-03,Ningbo Star Shipping,Hong Kong,United Kingdom,Pending Review,11.0,,4713.74,Medium,,,missing_required:weight_kg;unknown_status
+SHP-2025-0682,BK-2025-00682,2025-01-29,,2025-02-20,2025-02-20,CUST-23,VEND-06,Rhine-Danube Forwarding,Germany,United States,Delivered,11.0,943.4,6903.57,High,,Y,missing_required:ship_date
+SHP-2025-0687,BK-2025-00687,2025-09-06,2025-09-08,,,CUST-14,VEND-04,Pacific Link Logistics,United States,Japan,Exception,7.0,366.2,2450.67,Low,,,missing_required:promised_date;invalid_date:promised_date
+SHP-2025-0694,BK-2025-00694,2025-10-11,2025-10-13,2025-10-19,2025-10-19,,VEND-02,BlueOcean Logistics,Japan,Germany,Delivered,19.0,386.6,1860.2,Low,,Y,missing_required:customer_id
+SHP-2025-0701,BK-2025-00701,2025-05-11,2025-05-15,2025-05-20,2025-05-20,CUST-03,VEND-06,Rhine-Danube Forwarding,Vietnam,United States,Delivered,14.0,,5275.23,Medium,,Y,missing_required:weight_kg
+SHP-2025-0715,BK-2025-00715,,2025-07-30,2025-08-11,,CUST-23,VEND-06,Rhine-Danube Forwarding,China,United States,Delivered,8.0,12.0,167.05,High,,,missing_required:order_date;delivered_missing_delivery_date

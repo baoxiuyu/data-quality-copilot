@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部分字段运单分析报告 · data-quality-copilot</title>
+<style>
+:root {
+  --ink: #0F1F1C;
+  --ink-soft: #33433F;
+  --paper: #F5F0E6;
+  --card: #FBF8F1;
+  --line: rgba(15,31,28,.14);
+  --orange: #D96E3A;
+  --orange-soft: #F1D3BD;
+  --teal: #2F6A60;
+  --teal-soft: #D8E5DF;
+  --gold: #C48A38;
+  --red: #B4513F;
+  --muted: #6F7974;
+  --shadow: 0 18px 40px rgba(15,31,28,.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background:
+    radial-gradient(circle at 8% -10%, rgba(217,110,58,.16), transparent 32%),
+    radial-gradient(circle at 95% 6%, rgba(47,106,96,.15), transparent 28%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1160px; margin: 0 auto; padding: 28px 24px 56px; }
+.masthead {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 8px 2px 22px; color: var(--ink);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 12px 4px 12px 4px;
+  background: linear-gradient(135deg, var(--orange), #F2B46E);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  position: relative; flex: 0 0 auto;
+}
+.brand-mark::after {
+  content: ""; position: absolute; inset: 10px; border: 2px solid rgba(15,31,28,.75);
+  border-radius: 50% 50% 50% 4px; transform: rotate(12deg);
+}
+.brand-name { font-size: 13px; font-weight: 800; letter-spacing: .2em; }
+.brand-name span { color: var(--orange); }
+.brand-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+.masthead-meta { text-align: right; font-size: 12px; color: var(--muted); letter-spacing: .05em; line-height: 1.8; }
+.hero {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1.3fr .9fr; gap: 24px;
+  background: #10201D; color: #F8F0E3; border-radius: 28px; padding: 46px 48px 42px;
+  box-shadow: var(--shadow);
+}
+.hero::before {
+  content: ""; position: absolute; inset: -30% -10% auto auto; width: 540px; height: 540px;
+  background: radial-gradient(circle, rgba(217,110,58,.44), transparent 62%);
+  filter: blur(2px); pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; left: -80px; bottom: -150px; width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(47,106,96,.55), transparent 65%);
+  pointer-events: none;
+}
+.hero-copy, .hero-score { position: relative; z-index: 1; }
+.eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 800; letter-spacing: .26em; color: #F1A36D; text-transform: uppercase; }
+.hero h1 { margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.12; letter-spacing: .02em; color: #F9EFD9; }
+.hero-lead { margin: 22px 0 0; max-width: 700px; color: #D9D4C4; font-size: 15px; line-height: 1.9; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.hero-tag { border: 1px solid rgba(248,240,227,.24); color: #E9E3D4; font-size: 11px; letter-spacing: .06em; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.04); }
+.hero-score { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.score-pair { display: flex; align-items: center; gap: 6px; }
+.ring { width: min(232px, 100%); height: auto; overflow: visible; }
+.ring-number { fill: #FAF1DE; font-family: Georgia, "Times New Roman", serif; font-size: 49px; font-weight: 700; letter-spacing: -0.02em; }
+.ring-label { fill: #C9C5B7; font-size: 12px; letter-spacing: .16em; }
+.score-arrow { color: #E6A36F; font-size: 22px; padding: 0 2px; opacity: .8; }
+.score-small .ring { width: 158px; }
+.score-small .ring-number { font-size: 40px; }
+.score-small .ring-label { font-size: 10px; }
+.hero-note { flex-basis: 100%; text-align: center; color: #A9B0A6; font-size: 11px; letter-spacing: .08em; margin-top: 6px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: -17px 26px 0; position: relative; z-index: 2; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 17px 18px 15px; box-shadow: 0 12px 25px rgba(15,31,28,.06); }
+.kpi span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+.kpi b { display: block; margin-top: 6px; font-size: 28px; line-height: 1; font-family: Georgia, "Times New Roman", serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi small { display: block; margin-top: 7px; font-size: 11px; color: var(--muted); }
+.section { padding-top: 44px; }
+.section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.section-head .num { font-family: Georgia, serif; font-style: italic; font-size: 20px; color: var(--orange); }
+.section-head h2 { margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif; font-size: 26px; letter-spacing: .03em; }
+.section-head .note { margin-left: auto; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.analysis { display: grid; gap: 12px; margin-bottom: 22px; }
+.analysis p { margin: 0; background: var(--card); border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; padding: 14px 18px; color: var(--ink-soft); font-size: 14.5px; }
+.finding-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.finding { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 19px 20px; min-height: 126px; box-shadow: 0 10px 22px rgba(15,31,28,.04); }
+.finding-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .14em; padding: 4px 8px; border-radius: 4px; margin-bottom: 11px; color: var(--ink); background: var(--teal-soft); }
+.finding.high .finding-tag { background: #F1C3B5; color: #7A2B1E; }
+.finding.medium .finding-tag { background: #F2DEBC; color: #6C4B17; }
+.finding.info .finding-tag { background: var(--teal-soft); color: #184B43; }
+.finding h3 { margin: 0 0 7px; font-size: 16px; line-height: 1.45; }
+.finding p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 23px 24px 21px; box-shadow: 0 10px 22px rgba(15,31,28,.04); }
+.two-col { display: grid; grid-template-columns: .88fr 1.12fr; gap: 16px; align-items: start; }
+.stack { display: grid; gap: 16px; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 15px; }
+.panel-head h3 { margin: 0; font-size: 16px; letter-spacing: .02em; }
+.panel-head span { color: var(--muted); font-size: 11px; }
+.bar-row { display: grid; grid-template-columns: 74px 1fr 94px; gap: 12px; align-items: center; margin: 12px 0; }
+.bar-label { font-size: 12px; font-weight: 700; }
+.bar-label span { display: block; margin-top: 2px; font-size: 10px; font-weight: 400; color: var(--muted); }
+.bar-track { position: relative; height: 26px; background: #E8E1D3; border-radius: 6px; overflow: hidden; }
+.bar-before, .bar-after { position: absolute; left: 0; height: 10px; border-radius: 0 5px 5px 0; }
+.bar-before { top: 2px; background: #B6B1A4; opacity: .85; }
+.bar-after { bottom: 2px; background: var(--teal); }
+.bar-value { font-size: 11px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar-value b { display: block; font-size: 15px; color: var(--teal); font-family: Georgia, serif; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart-title { font-size: 12px; font-weight: 700; fill: var(--ink); letter-spacing: .04em; }
+.chart-label { font-size: 12px; fill: var(--ink-soft); }
+.chart-value { font-size: 12px; fill: var(--ink); font-weight: 700; font-family: Georgia, serif; }
+.chart-value.small { font-size: 10px; font-weight: 400; color: var(--muted); fill: var(--muted); }
+.chart-tick { font-size: 10px; fill: var(--muted); }
+.chart-legend { font-size: 10px; fill: var(--muted); }
+.chart-value.muted { fill: var(--muted); font-weight: 400; font-family: inherit; }
+.empty-chart { color: var(--muted); font-size: 13px; padding: 18px 2px 6px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.kpi-strip .kpi { background: #F4EEE2; box-shadow: none; }
+.ops-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.ops-stat { border-radius: 14px; background: #F3EDE1; padding: 14px 16px; }
+.ops-stat span { display: block; font-size: 11px; color: var(--muted); }
+.ops-stat b { display: block; margin-top: 5px; font-family: Georgia, serif; font-size: 25px; font-weight: 700; color: var(--ink); }
+.ops-stat small { font-size: 11px; color: var(--muted); }
+.table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; background: rgba(255,255,255,.25); }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: rgba(15,31,28,.045); color: var(--ink-soft); font-size: 11px; letter-spacing: .04em; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.cell-bar { display: inline-block; height: 5px; border-radius: 3px; background: var(--orange); opacity: .65; min-width: 2px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-size: 12px; color: var(--teal); font-weight: 700; }
+.muted { color: var(--muted); }
+.recs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.recs li { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 17px 18px; }
+.rec-num { font-family: Georgia, serif; color: var(--orange); font-size: 20px; font-style: italic; line-height: 1.2; }
+.recs h3 { margin: 0 0 5px; font-size: 14px; }
+.recs p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.method { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.method-card h3 { margin: 0 0 10px; font-size: 14px; }
+.method-card p, .method-card li { color: var(--ink-soft); font-size: 12.5px; line-height: 1.8; }
+.method-card ul { margin: 0; padding-left: 18px; }
+.engine-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; background: var(--teal-soft); color: #194A42; font-size: 11px; padding: 6px 10px; border-radius: 999px; }
+.footer { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .03em; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 34px 28px; }
+  .hero-score { justify-content: flex-start; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); margin: -8px 14px 0; }
+  .two-col, .method { grid-template-columns: 1fr; }
+  .finding-grid, .recs { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .page { padding: 16px 12px 40px; }
+  .masthead { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .masthead-meta { text-align: left; }
+  .kpi-grid, .ops-stats { grid-template-columns: 1fr 1fr; }
+  .analysis p { font-size: 13.5px; }
+}
+@media print {
+  body { background: white; }
+  .page { max-width: none; }
+  .hero { background: #10201D !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .panel, .finding, .kpi { break-inside: avoid; box-shadow: none; }
+}
+
+.hero-partial { grid-template-columns: 1.45fr .7fr; }
+.hero-partial .hero-score { justify-content: flex-end; }
+.hero-partial .ring { width: min(236px, 100%); }
+.hero-partial .hero-note { max-width: 330px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field-card { background: #F4EEE2; border-radius: 14px; padding: 16px 18px; }
+.field-card h3 { margin: 0 0 8px; font-size: 13px; }
+.field-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.chip { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: 11px; line-height: 1.5; background: var(--teal-soft); color: #194A42; }
+.chip.missing { background: #F1C3B5; color: #7A2B1E; }
+.chip.soft { background: #E4E8E2; color: #4B5A55; }
+.q-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.q-card { background: #F4EEE2; border-radius: 14px; padding: 14px 16px; }
+.q-card span { display: block; color: var(--muted); font-size: 11px; }
+.q-card b { display: block; margin-top: 5px; font-family: Georgia, "Times New Roman", serif; font-size: 28px; }
+.q-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.q-card.off b { color: #9A7A62; }
+.indicator-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.indicator { background: #F4EEE2; border-radius: 14px; padding: 14px 16px; }
+.indicator span { display: block; color: var(--muted); font-size: 11px; }
+.indicator b { display: block; margin-top: 5px; font-family: Georgia, "Times New Roman", serif; font-size: 25px; }
+.indicator small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+.indicator.off b { color: #9A7A62; font-size: 17px; }
+.missing-box { background: #F8E9E2; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+.missing-box h3 { margin: 0 0 8px; font-size: 14px; color: #7A2B1E; }
+.missing-box p, .missing-box li { margin: 4px 0; color: #6F4A3E; font-size: 12px; line-height: 1.7; }
+.missing-box ul { margin: 6px 0 0; padding-left: 18px; }
+.mapping-note { font-size: 11px; color: var(--muted); line-height: 1.7; }
+@media (max-width: 900px) {
+  .hero-partial { grid-template-columns: 1fr; }
+  .hero-partial .hero-score { justify-content: flex-start; }
+  .field-grid { grid-template-columns: 1fr; }
+  .q-grid, .indicator-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .q-grid, .indicator-grid { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .hero-partial { background: #10201D !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .panel, .field-card, .q-card, .indicator { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div><div class="brand-name">DATA QUALITY <span>COPILOT</span></div>
+      <span class="brand-sub">部分字段运单分析 · 只算能算的，缺口明确标出</span></div>
+    </div>
+    <div class="masthead-meta">报告生成 2026-12-17 15:48（本地时间）<br>输入文件 shipments_partial_demo.csv · v0.6.0 · 模式 partial</div>
+  </header>
+
+  <section class="hero hero-partial">
+    <div class="hero-copy">
+      <p class="eyebrow">Partial shipment schema × Data quality</p>
+      <h1>缺字段，<br>不挡分析。</h1>
+      <p class="hero-lead">只对当前出现的运单字段执行确定性清洗和校验；缺失的字段不会被补造，依赖它们的业务指标会被明确标记为“不可评估”。这份报告不是“不完整版本”，而是对当前数据边界的一次诚实检查。</p>
+      <div class="hero-tags"><span class="hero-tag">部分运单字段</span><span class="hero-tag">缺失字段不补造</span><span class="hero-tag">可评估性标记</span><span class="hero-tag">离线可复现</span></div>
+    </div>
+    <div class="hero-score">
+      
+<svg class="ring" viewBox="0 0 230 230" role="img" aria-label="清洗后质量分 98.8 分">
+  <defs>
+    <linearGradient id="ringPartial" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E88048"/>
+      <stop offset="1" stop-color="#F4C27A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="115" cy="115" r="92" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="10"/>
+  <circle cx="115" cy="115" r="92" fill="none" stroke="url(#ringPartial)" stroke-width="12"
+          stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="6.76"
+          transform="rotate(-90 115 115)"/>
+  <text x="115" y="112" text-anchor="middle" class="ring-number">98.8</text>
+  <text x="115" y="138" text-anchor="middle" class="ring-label">清洗后质量分</text>
+</svg>
+      <div class="hero-note">总分只按当前可评估的维度加权；一致性没有适用检查时不纳入总分。</div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="验收契约"><div style="border:1px solid #1F6B4F55;background:#EEF7F1;border-radius:16px;padding:18px 22px;margin-top:0"><div style="display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:8px"><div><span style="letter-spacing:.12em;font-size:11px;color:#60706a">ACCEPTANCE CONTRACT</span><div style="font-family:Georgia,'Noto Serif SC',serif;font-size:20px;color:#14231f;margin-top:4px">验收契约 · PASS</div></div><span style="background:#1F6B4F;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px">shipment-delivery-standard v1.0</span></div><div style="display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #1F6B4F22"><span style="font-weight:700;color:#1F6B4F;min-width:42px">PASS</span><span style="flex:1;color:#1d2a26">清洗后质量分：98.83</span><span style="color:#60706a;font-size:12px">要求 &gt;= 90.00</span></div><div style="display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #1F6B4F22"><span style="font-weight:700;color:#1F6B4F;min-width:42px">PASS</span><span style="flex:1;color:#1d2a26">人工复核队列占比：5.8%</span><span style="color:#60706a;font-size:12px">要求 &lt;= 25.0%</span></div><div style="display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #1F6B4F22"><span style="font-weight:700;color:#1F6B4F;min-width:42px">PASS</span><span style="flex:1;color:#1d2a26">分析就绪行数：677</span><span style="color:#60706a;font-size:12px">要求 &gt;= 1</span></div></div></section>
+
+  <section class="kpi-grid kpi-wide" aria-label="关键数字">
+    <div class="kpi"><span>分析就绪运单</span><b>677</b><small>清洗后保留的行数</small></div>
+    <div class="kpi"><span>已识别运单字段</span><b>8<span style="font-size:16px;color:var(--muted)"> / 18</span></b><small>缺失 10 个标准字段</small></div>
+    <div class="kpi"><span>人工复核队列</span><b>43</b><small>仅按可评估规则隔离</small></div>
+    <div class="kpi"><span>质量分变化</span><b>96.8 → 98.8</b><small>原始 → 清洗后</small></div>
+  </section>
+
+  <section class="section" id="coverage">
+    <div class="section-head"><span class="num">01</span><h2>字段覆盖</h2><span class="note">先看清有什么、缺什么</span></div>
+    <div class="analysis"><p>当前表包含 8 个可识别运单字段；清洗前质量 96.8，清洗后分析就绪 677 行、质量 98.8。隔离 43 行；被隔离的只是当前可用规则能判定的记录，不把缺列等同于缺数据。</p></div>
+    <div class="field-grid">
+      <div class="field-card"><h3>当前可用字段（8）</h3><p>下面这些字段参与了清洗、校验和可用指标计算。</p><div class="chips"><span class='chip '>运单号</span> <span class='chip '>下单日期</span> <span class='chip '>发运日期</span> <span class='chip '>承诺日期</span> <span class='chip '>交付日期</span> <span class='chip '>客户 ID</span> <span class='chip '>供应商</span> <span class='chip '>状态</span></div></div>
+      <div class="field-card"><h3>缺失的标准字段（10）</h3><p>不补造、不推断；依赖它们的指标在业务区明确标记。</p><div class="chips"><span class='chip missing'>订舱号</span> <span class='chip missing'>供应商 ID</span> <span class='chip missing'>始发国家/地区</span> <span class='chip missing'>目的国家/地区</span> <span class='chip missing'>件数</span> <span class='chip missing'>重量 (kg)</span> <span class='chip missing'>成本 (USD)</span> <span class='chip missing'>优先级</span> <span class='chip missing'>延迟原因</span> <span class='chip missing'>准时标记</span></div></div>
+    </div>
+    <p class='mapping-note'>字段映射：自动别名匹配 8 列。</p>
+  </section>
+
+  <section class="section" id="quality">
+    <div class="section-head"><span class="num">02</span><h2>质量维度</h2><span class="note">按可用字段评分，权重按维度归一化</span></div>
+    <div class="q-grid">
+      <div class='q-card'><span>完整性</span><b>96.7%</b><small>8 个可用字段（其中 7 个属于 14 必填字段）</small></div>
+      <div class='q-card'><span>有效性</span><b>100.0%</b><small>仅统计可用字段中非空值能否通过解析/域/引用校验</small></div>
+      <div class='q-card'><span>唯一性</span><b>100.0%</b><small>distinct shipment_id / rows</small></div>
+      <div class='q-card'><span>一致性</span><b>100.0%</b><small>promised_before_order、ship_before_order、delivery_before_ship、status_delivery_date_agreement、delivered_after_ship</small></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>原始表规则命中</h3><span>仅列出当前字段可触发的规则</span></div><div class='table-wrap'><table><thead><tr><th>规则（原始表）</th><th class='num'>命中行数</th></tr></thead><tbody><tr><td>可用字段有缺失</td><td class='num'>43</td></tr><tr><td>无效日期</td><td class='num'>9</td></tr><tr><td>未知状态</td><td class='num'>3</td></tr><tr><td>未知供应商</td><td class='num'>3</td></tr><tr><td>日期顺序矛盾</td><td class='num'>14</td></tr><tr><td>状态与交付日期矛盾</td><td class='num'>22</td></tr><tr><td>重复运单 ID</td><td class='num'>40</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="section" id="business">
+    <div class="section-head"><span class="num">03</span><h2>可用业务指标</h2><span class="note">只计算有输入支撑的指标</span></div>
+    <div class="indicator-grid"><div class='indicator'><span>运单总数</span><b>677</b><small>基于可用字段</small></div><div class='indicator'><span>已交付运单</span><b>533</b><small>基于可用字段</small></div><div class='indicator'><span>准时率</span><b>77.2%</b><small>基于可用字段</small></div><div class='indicator'><span>平均运输周期（天）</span><b>12.34</b><small>基于可用字段</small></div></div>
+    <div class='missing-box'><h3>不可评估指标</h3><ul><li><b>总成本（USD）</b> — 缺少：成本 (USD)</li><li><b>总重量（kg）</b> — 缺少：重量 (kg)</li><li><b>总件数</b> — 缺少：件数</li></ul></div>
+    <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="panel"><div class="panel-head"><h3>月度表现</h3><span>order_date × status</span></div><div class='table-wrap'><table><thead><tr><th>月份</th><th class='num'>已交付</th><th class='num'>准时率</th><th class='num'>平均周期（天）</th></tr></thead><tbody><tr><td>2025-01</td><td class='num'>44</td><td class='num'>63.6%</td><td class='num'>13.60</td></tr><tr><td>2025-02</td><td class='num'>58</td><td class='num'>69.6%</td><td class='num'>13.67</td></tr><tr><td>2025-03</td><td class='num'>36</td><td class='num'>86.1%</td><td class='num'>11.72</td></tr><tr><td>2025-04</td><td class='num'>39</td><td class='num'>76.9%</td><td class='num'>13.39</td></tr><tr><td>2025-05</td><td class='num'>41</td><td class='num'>85.4%</td><td class='num'>11.24</td></tr><tr><td>2025-06</td><td class='num'>54</td><td class='num'>78.8%</td><td class='num'>10.54</td></tr><tr><td>2025-07</td><td class='num'>44</td><td class='num'>75.0%</td><td class='num'>10.70</td></tr><tr><td>2025-08</td><td class='num'>57</td><td class='num'>82.5%</td><td class='num'>12.14</td></tr><tr><td>2025-09</td><td class='num'>38</td><td class='num'>86.8%</td><td class='num'>11.37</td></tr><tr><td>2025-10</td><td class='num'>36</td><td class='num'>71.4%</td><td class='num'>13.39</td></tr><tr><td>2025-11</td><td class='num'>32</td><td class='num'>74.2%</td><td class='num'>14.68</td></tr><tr><td>2025-12</td><td class='num'>45</td><td class='num'>75.6%</td><td class='num'>12.68</td></tr></tbody></table></div></div>
+      <div class="panel"><div class="panel-head"><h3>供应商准时率</h3><span>vendor_name × status</span></div><div class='table-wrap'><table><thead><tr><th>供应商</th><th class='num'>已交付</th><th class='num'>准时</th><th class='num'>准时率</th></tr></thead><tbody><tr><td>Pacific Link Logistics</td><td class='num'>49</td><td class='num'>31</td><td class='num'>63.3%</td></tr><tr><td>Saigon Port Express</td><td class='num'>91</td><td class='num'>61</td><td class='num'>67.8%</td></tr><tr><td>Atlas Air Cargo</td><td class='num'>67</td><td class='num'>47</td><td class='num'>70.2%</td></tr><tr><td>North Sea Consolidators</td><td class='num'>56</td><td class='num'>42</td><td class='num'>76.4%</td></tr><tr><td>Ningbo Star Shipping</td><td class='num'>76</td><td class='num'>59</td><td class='num'>78.7%</td></tr><tr><td>Global Freight Co.</td><td class='num'>58</td><td class='num'>46</td><td class='num'>80.7%</td></tr><tr><td>Rhine-Danube Forwarding</td><td class='num'>60</td><td class='num'>52</td><td class='num'>88.1%</td></tr><tr><td>BlueOcean Logistics</td><td class='num'>74</td><td class='num'>67</td><td class='num'>91.8%</td></tr></tbody></table></div></div>
+    </div>
+    <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>其他指标</h3><span>按可用输入计算</span></div>
+      <div class="table-wrap"><table><thead><tr><th>指标</th><th class="num">值</th></tr></thead>
+      <tbody><tr><td>状态分布</td><td class='num'>Cancelled: 39 · Delivered: 533 · Exception: 40 · In Transit: 65</td></tr><tr><td>准时交付运单</td><td class='num'>407</td></tr><tr><td>延误运单</td><td class='num'>120</td></tr><tr><td>平均延误天数</td><td class='num'>4.30</td></tr><tr><td>总成本（USD）</td><td>不可评估（缺少：成本 (USD)）</td></tr><tr><td>总重量（kg）</td><td>不可评估（缺少：重量 (kg)）</td></tr><tr><td>总件数</td><td>不可评估（缺少：件数）</td></tr></tbody></table></div>
+    </div>
+    <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>延误原因</h3><span>仅对已交付且晚于承诺日期的运单</span></div><p class='small-muted'>当前字段无法判断延误原因（需要 delay_reason、status、delivery_date、promised_date）。</p></div>
+  </section>
+
+  <section class="section" id="cleaning">
+    <div class="section-head"><span class="num">04</span><h2>清洗与隔离</h2><span class="note">每一条处理都可复核</span></div>
+    <div class="panel">
+      <div class="panel-head"><h3>处理摘要</h3><span>规则只作用于当前字段</span></div>
+      <div class="table-wrap"><table><thead><tr><th>项目</th><th class="num">数量 / 值</th></tr></thead><tbody>
+        <tr><td>输入行数</td><td class="num">740</td></tr>
+        <tr><td>去重后行数</td><td class="num">720</td></tr>
+        <tr><td>分析就绪行数</td><td class="num">677</td></tr>
+        <tr><td>人工复核队列</td><td class="num">43</td></tr>
+        <tr><td>完全重复行删除</td><td class="num">20</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>数据来源：部分字段运单分析：只评估当前可用字段；缺失输入的业务指标明确标记，不推填补缺。</span>
+    <span>部分模式不会推断缺失字段、跨表关系或业务值；分享前请按数据分级做脱敏与授权检查。</span>
+  </footer>
+</div>
+</body>
+</html>
